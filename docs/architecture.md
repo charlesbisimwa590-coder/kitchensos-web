@@ -62,7 +62,8 @@ tests/                         tests unitaires
 | `/fr/blog/<article>/` | Nom du fichier Markdown |
 | `/fr/blog/categorie/<identifiant>/` | Catégories ayant au moins un article |
 | `/fr/blog/page/<n>/` | Au-delà de 9 articles |
-| `/en/blog/…` | Créées seulement si un article anglais publié existe |
+| `/en/privacy/` | Politique de confidentialité en anglais, liée depuis l'application. À modifier en même temps que `/fr/confidentialite/` |
+| `/en/blog/…` | Créées seulement si un article anglais publié existe. Sans elles, les menus des pages anglaises mènent aux pages françaises, marquées « (FR) » |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Fichiers générés |
 
 ## Sécurité et vie privée

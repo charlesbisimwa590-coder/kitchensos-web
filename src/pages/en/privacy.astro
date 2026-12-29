@@ -1,0 +1,68 @@
+---
+/** Traduction de src/pages/fr/confidentialite.astro : modifier les deux pages ensemble. */
+import Page from '../../layouts/Page.astro';
+import { APP_FACTS, LEGAL, SITE } from '../../config/site';
+import { PAGES } from '../../i18n/routes';
+import { formatDate } from '../../i18n/ui';
+const updated = formatDate(new Date('2026-12-29'), 'en');
+---
+<Page lang="en" path="/en/privacy/" translations={PAGES.privacy} crumb="Privacy" heading="Privacy policy" title="Privacy policy | KitchenSOS"
+  description="What the KitchenSOS website and mobile app do, and do not do, with your data. No cookies, no analytics, nothing sent from the app."
+  lead="This website sets no cookies and does not track your visit. The app keeps your data on your phone.">
+  <div class="prose" style="padding-bottom: var(--section)">
+    <p class="note">Last updated: {updated}</p>
+    <h2 id="site">The website</h2>
+    <h3>What we do not do</h3>
+    <ul>
+      <li>Our pages set no cookies and store nothing in your browser.</li>
+      <li>No analytics, no advertising, no embedded social network.</li>
+      <li>No form, account or newsletter.</li>
+      <li>No font or image loaded from a third-party site: everything comes from the same host.</li>
+    </ul>
+    <p>The blog search runs in your browser. The words you type are not sent to us.</p>
+    <h3>The host</h3>
+    <p>The site is hosted by GitHub Pages. GitHub states that visitors' IP addresses are logged and stored for security purposes, whether or not the visitor has a GitHub account. We have no access to these logs. See the <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages documentation</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+    <h3>If you write to us</h3>
+    <p>We receive your email address and your message. They are used to reply to you and stay in our Gmail mailbox until they are deleted, which you can request at the same address.</p>
+    <h3>External links</h3>
+    <p>Articles link to their sources. Once you are on those sites, their own rules apply.</p>
+
+    <h2 id="application">The mobile app</h2>
+    <p>This part describes version {APP_FACTS.version} of the KitchenSOS Android app, published by {SITE.publisher}.</p>
+    <p><strong>The app does not collect or share any data.</strong> It does not ask for Internet access and sends nothing to a server. What you save stays on your device.</p>
+    <h3>What is stored on your device, and why</h3>
+    <ul>
+      <li><strong>Language, measurement system and theme:</strong> to keep your settings.</li>
+      <li><strong>Dietary preferences and excluded allergens:</strong> to filter the substitutions shown. These choices can reveal a lot about your health or beliefs: they are used for this filter only.</li>
+      <li><strong>Favourites:</strong> to find the conversions and substitutions you kept.</li>
+      <li><strong>History:</strong> to go back to a recent operation. It is limited to {APP_FACTS.historyEntries} entries; the oldest are erased.</li>
+    </ul>
+    <h3>What the app does not do</h3>
+    <ul>
+      <li>No account, advertising, in-app purchase, subscription, analytics or tracking.</li>
+      <li>No access to your location, contacts, photos, camera or microphone.</li>
+      <li>No cloud copy: Android automatic backup is turned off for this data. If you change phones, Android's transfer tool may still copy it directly to the new device.</li>
+    </ul>
+    <h3>Protection</h3>
+    <p>Data is kept in the app's private storage, which Android closes to other apps. KitchenSOS adds no encryption of its own. Someone using your unlocked phone can therefore see your favourites and settings.</p>
+    <h3 id="deletion">Retention and deletion</h3>
+    <p>Data stays on the device until you erase it:</p>
+    <ul>
+      <li>in Saved, clear the history and remove your favourites;</li>
+      <li>in Settings, change your preferences and allergens;</li>
+      <li>to delete everything, clear the app's data in Android settings, or uninstall it.</li>
+    </ul>
+    <p>We cannot see, recover or delete this data for you, because we never receive it.</p>
+    <h3>Links in the app</h3>
+    <p>The About, Privacy and Photo credits pages contain links. When you tap one, your browser, mail app or phone takes over, with its own rules.</p>
+
+    <h2 id="limits">Allergies, health and limits</h2>
+    <p>KitchenSOS is a cooking information tool, not a medical device. It does not diagnose, treat, cure or prevent any medical condition.</p>
+    <p>Allergen filters are based on the usual composition of ingredients. They never guarantee that a food is free from allergens: recipes vary by brand, and traces are possible. Always check the label. For an allergy, a medical condition or a diet, ask a health professional.</p>
+
+    <h2 id="rights">Your rights and questions</h2>
+    <p>Depending on your country, you may have a right to access, correct or delete your data. In practice, this only concerns the emails you send us.</p>
+    <p>Responsible for the app and the website: {SITE.publisher}, private individual, Democratic Republic of the Congo.<br />Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />Phone: <a href={`tel:${LEGAL.phone!.replace(/\s/g, '')}`}>{LEGAL.phone}</a></p>
+    <p>If a future version of the website or app changes these practices, this page and its date will be updated first.</p>
+  </div>
+</Page>

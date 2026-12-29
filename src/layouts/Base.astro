@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import { SITE, VERIFICATION } from '../config/site';
 import { DEFAULT_LANG, LANGS, LOCALES, UI, type Lang } from '../i18n/ui';
 import { blogPath } from '../i18n/routes';
+import { blogLangs } from '../lib/posts';
 import { absolute, href } from '../lib/url';
 
 export interface Props {
@@ -31,6 +32,7 @@ const t = UI[lang];
 const available = LANGS.filter((l) => translations[l]);
 const other = available.find((l) => l !== lang);
 const canonical = absolute(path);
+const blogLang = (await blogLangs()).includes(lang) ? lang : DEFAULT_LANG;
 ---
 <!doctype html>
 <html lang={LOCALES[lang].html}>
@@ -63,7 +65,7 @@ const canonical = absolute(path);
     <meta name="theme-color" content="#F5F1E8" />
     <link rel="icon" type="image/png" href={href('/favicon.png')} />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
-    <link rel="alternate" type="application/rss+xml" title={t.blogTitle} href={href(`${blogPath(lang)}rss.xml`)} />
+    <link rel="alternate" type="application/rss+xml" title={UI[blogLang].blogTitle} href={href(`${blogPath(blogLang)}rss.xml`)} />
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     {VERIFICATION.google && <meta name="google-site-verification" content={VERIFICATION.google} />}
     {VERIFICATION.bing && <meta name="msvalidate.01" content={VERIFICATION.bing} />}

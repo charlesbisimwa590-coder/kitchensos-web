@@ -1,10 +1,11 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { APP_FACTS, SITE } from '../../config/site';
+import { APP_FACTS, LEGAL, SITE } from '../../config/site';
+import { PAGES } from '../../i18n/routes';
 import { formatDate } from '../../i18n/ui';
 const updated = formatDate(new Date('2026-12-29'), 'fr');
 ---
-<Page lang="fr" path="/fr/confidentialite/" crumb="Confidentialité" heading="Politique de confidentialité" title="Politique de confidentialité | KitchenSOS"
+<Page lang="fr" path="/fr/confidentialite/" translations={PAGES.privacy} crumb="Confidentialité" heading="Politique de confidentialité" title="Politique de confidentialité | KitchenSOS"
   description="Ce que le site KitchenSOS et l'application mobile font, et ne font pas, de vos données. Aucun cookie, aucune mesure d'audience."
   lead="Ce site ne dépose aucun cookie et ne mesure pas votre visite. L'application garde vos données sur votre téléphone.">
   <div class="prose" style="padding-bottom: var(--section)">
@@ -21,22 +22,46 @@ const updated = formatDate(new Date('2026-12-29'), 'fr');
     <h3>L'hébergeur</h3>
     <p>Le site est hébergé par GitHub Pages. GitHub indique que l'adresse IP des visiteurs est journalisée et conservée à des fins de sécurité, que le visiteur ait ou non un compte GitHub. Nous n'avons pas accès à ces journaux. Voir la <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">documentation de GitHub Pages</a> et la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
     <h3>Si vous nous écrivez</h3>
-    <p>Nous recevons votre adresse e-mail et le contenu de votre message. Ils servent à vous répondre. Vous pouvez demander leur suppression à la même adresse.</p>
+    <p>Nous recevons votre adresse e-mail et le contenu de votre message. Ils servent à vous répondre et restent dans notre boîte Gmail jusqu'à leur suppression, que vous pouvez demander à la même adresse.</p>
     <h3>Les liens externes</h3>
     <p>Les articles renvoient à leurs sources. Une fois sur ces sites, leurs propres règles s'appliquent.</p>
 
     <h2 id="application">L'application mobile</h2>
-    <p>Cette partie décrit la version {APP_FACTS.version} de l'application Android.</p>
+    <p>Cette partie décrit la version {APP_FACTS.version} de l'application Android KitchenSOS, éditée par {SITE.publisher}.</p>
+    <p><strong>L'application ne collecte et ne partage aucune donnée.</strong> Elle ne demande pas l'accès à Internet et n'envoie rien à un serveur. Ce que vous enregistrez reste sur votre appareil.</p>
+    <h3>Ce qui est enregistré sur votre appareil, et pourquoi</h3>
     <ul>
-      <li>L'application ne demande pas l'accès à Internet : vos données ne quittent pas l'appareil.</li>
-      <li>Elle ne crée pas de compte et ne contient ni publicité ni outil de statistiques.</li>
-      <li>Vos réglages, vos préférences alimentaires, vos allergènes exclus, vos favoris et votre historique sont enregistrés dans l'espace privé de l'application.</li>
-      <li>La sauvegarde automatique d'Android vers le cloud est désactivée pour ces données.</li>
+      <li><strong>Langue, système de mesure et thème :</strong> pour retrouver vos réglages.</li>
+      <li><strong>Préférences alimentaires et allergènes exclus :</strong> pour filtrer les substitutions proposées. Ces choix peuvent en dire long sur votre santé ou vos convictions : ils ne servent qu'à ce filtre.</li>
+      <li><strong>Favoris :</strong> pour retrouver les conversions et les substitutions que vous avez gardées.</li>
+      <li><strong>Historique :</strong> pour reprendre une opération récente. Il est limité à {APP_FACTS.historyEntries} entrées ; les plus anciennes sont effacées.</li>
     </ul>
-    <p>Vous pouvez effacer l'historique et retirer vos favoris dans l'application. La désinstaller supprime l'ensemble de ces données.</p>
+    <h3>Ce que l'application ne fait pas</h3>
+    <ul>
+      <li>Pas de compte, de publicité, d'achat intégré, d'abonnement, de statistiques ni de suivi.</li>
+      <li>Aucun accès à votre position, à vos contacts, à vos photos, à la caméra ou au micro.</li>
+      <li>Pas de copie dans le cloud : la sauvegarde automatique d'Android est désactivée pour ces données. Si vous changez de téléphone, l'outil de transfert d'Android peut toutefois les copier directement vers le nouvel appareil.</li>
+    </ul>
+    <h3>Protection</h3>
+    <p>Les données sont dans l'espace privé de l'application, qu'Android ferme aux autres applications. KitchenSOS n'ajoute pas de chiffrement propre. Une personne qui utilise votre téléphone déverrouillé peut donc voir vos favoris et vos réglages.</p>
+    <h3 id="suppression">Durée de conservation et suppression</h3>
+    <p>Les données restent sur l'appareil jusqu'à ce que vous les effaciez :</p>
+    <ul>
+      <li>dans Enregistrés, effacez l'historique et retirez vos favoris ;</li>
+      <li>dans Paramètres, modifiez vos préférences et vos allergènes ;</li>
+      <li>pour tout supprimer, effacez les données de l'application dans les réglages Android, ou désinstallez-la.</li>
+    </ul>
+    <p>Nous ne pouvons ni voir, ni récupérer, ni supprimer ces données à votre place, puisque nous ne les recevons pas.</p>
+    <h3>Les liens de l'application</h3>
+    <p>Les pages À propos, Confidentialité et Crédits photos proposent des liens. Quand vous en touchez un, votre navigateur, votre messagerie ou votre téléphone prend le relais, avec ses propres règles.</p>
+
+    <h2 id="limites">Allergies, santé et limites</h2>
+    <p>KitchenSOS est un outil d'information culinaire, pas un dispositif médical. L'application ne diagnostique, ne traite, ne guérit et ne prévient aucune maladie.</p>
+    <p>Les filtres d'allergènes reposent sur la composition habituelle des ingrédients. Ils ne garantissent jamais qu'un aliment est sans allergène : la recette d'un produit change selon la marque, et des traces sont possibles. Vérifiez toujours l'étiquette. Pour une allergie, une maladie ou un régime, demandez l'avis d'un professionnel de santé.</p>
 
     <h2 id="droits">Vos droits et vos questions</h2>
-    <p>Selon votre pays, vous pouvez disposer d'un droit d'accès, de rectification ou de suppression. En pratique, seuls les e-mails que vous nous envoyez sont concernés. Écrivez à {SITE.publisher}, responsable de l'application et du site : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    <p>Si une future version du site ou de l'application change ces pratiques, cette page et sa date seront mises à jour.</p>
+    <p>Selon votre pays, vous pouvez disposer d'un droit d'accès, de rectification ou de suppression. En pratique, seuls les e-mails que vous nous envoyez sont concernés.</p>
+    <p>Responsable de l'application et du site : {SITE.publisher}, particulier, {LEGAL.country}.<br />E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />Téléphone : <a href={`tel:${LEGAL.phone!.replace(/\s/g, '')}`}>{LEGAL.phone}</a></p>
+    <p>Si une future version du site ou de l'application change ces pratiques, cette page et sa date seront mises à jour avant.</p>
   </div>
 </Page>

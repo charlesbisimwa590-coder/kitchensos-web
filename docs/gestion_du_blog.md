@@ -52,7 +52,7 @@ Format paysage, environ 1600 px de large, dans `src/assets/blog/`. Astro produit
 
 ## Catégories
 
-Un fichier JSON par catégorie dans `src/content/categories/`. Une catégorie sans article publié n'apparaît pas. « Conseils pratiques » est prête et encore vide.
+Un fichier JSON par catégorie dans `src/content/categories/`. Une catégorie sans article publié n'apparaît pas. « Conseils pratiques » est prête et encore vide. « Coulisses » regroupe les articles sur le projet et son développeur, jamais des conseils culinaires.
 
 ## Vérifier avant de publier
 

@@ -30,7 +30,7 @@ Inter variable, hébergée par le site. Titres en graisse forte et interlettrage
 
 ## Mise en page
 
-- Les grandes surfaces de couleur séparent les idées. Les cartes encadrées sont évitées.
+- Les grandes surfaces de couleur séparent les idées. Les cartes encadrées sont évitées. Exception : les services du développeur (page À propos), en cartes blanches sans bordure sur fond Sage pâle.
 - Les filets dorés marquent un repère, pas une décoration répétée.
 - Les captures d'écran sont celles de l'application, dans un cadre de téléphone neutre.
 - Les animations sont brèves et désactivées avec `prefers-reduced-motion`.
@@ -40,3 +40,9 @@ Inter variable, hébergée par le site. Titres en graisse forte et interlettrage
 Utiliser des photographies réelles dont la licence autorise la réutilisation. Noter l'auteur, la licence et la page d'origine. Ne pas utiliser d'image qui montre un écran ou une fonction inexistants.
 
 `public/partage-kitchensos.png` (1200 × 630) sert d'aperçu lors d'un partage. Les articles utilisent leur propre photo.
+
+La couverture `portrait-kitchensos.jpg` est un montage de deux vraies captures de l'application.
+
+## Page du développeur
+
+Les initiales « CB » occupent la place du portrait, faute de photo. Ne pas utiliser de portrait généré. Les logos des réseaux viennent de Simple Icons (CC0) et sont toujours accompagnés du nom du réseau. Les liens se modifient dans `src/config/site.ts` (`DEVELOPER`).

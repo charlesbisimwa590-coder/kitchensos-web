@@ -4,6 +4,7 @@ import logo from '../assets/brand/kitchensos-icone.png';
 import { SITE } from '../config/site';
 import { DEFAULT_LANG, UI, type Lang } from '../i18n/ui';
 import { blogPath, pagePath, type PageKey } from '../i18n/routes';
+import { blogLangs } from '../lib/posts';
 import { href } from '../lib/url';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,10 +14,13 @@ const link = (key: PageKey, label: string) => {
   const own = pagePath(key, lang);
   return { label, path: own ?? pagePath(key, DEFAULT_LANG)!, lang: own ? undefined : DEFAULT_LANG };
 };
+const own = (await blogLangs()).includes(lang);
+const blog = blogPath(own ? lang : DEFAULT_LANG);
+const blogLang = own ? undefined : DEFAULT_LANG;
 const links = [
-  link('home', t.home), link('app', t.app), { label: t.blog, path: blogPath(lang), lang: undefined }, link('about', t.about),
+  link('home', t.home), link('app', t.app), { label: t.blog, path: blog, lang: blogLang }, link('about', t.about),
   link('contact', t.contact), link('privacy', t.privacy), link('legal', t.legal), link('credits', t.credits),
-  { label: t.rss, path: `${blogPath(lang)}rss.xml`, lang: undefined },
+  { label: t.rss, path: `${blog}rss.xml`, lang: blogLang },
 ];
 ---
 <footer class="footer on-forest">
@@ -34,7 +38,7 @@ const links = [
     </div>
     <div class="footer__end">
       <p>{t.footerNote}</p>
-      <p>© {new Date().getFullYear()} {SITE.name}. {SITE.publisher}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p>© {new Date().getFullYear()} {SITE.name}. <a href={href(`${pagePath('about', DEFAULT_LANG)!}#developpeur`)} hreflang={lang === DEFAULT_LANG ? undefined : DEFAULT_LANG}>{SITE.publisher}</a>. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </div>
 </footer>

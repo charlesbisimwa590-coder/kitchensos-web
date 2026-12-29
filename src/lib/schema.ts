@@ -1,4 +1,4 @@
-import { SITE } from '../config/site';
+import { DEVELOPER, SITE } from '../config/site';
 import { LOCALES, type Lang } from '../i18n/ui';
 import type { Post } from './posts';
 import { absolute } from './url';
@@ -16,6 +16,17 @@ export const organization = (): Node => ({
   logo: absolute('/logo-512.png'),
   email: SITE.email,
   founder: { '@type': 'Person', name: SITE.publisher },
+});
+
+/** Le développeur, avec ses profils publics. */
+export const person = (): Node => ({
+  '@type': 'Person',
+  '@id': `${absolute('/fr/a-propos/')}#developpeur`,
+  name: SITE.publisher,
+  description: DEVELOPER.role,
+  url: `${absolute('/fr/a-propos/')}#developpeur`,
+  email: SITE.email,
+  sameAs: DEVELOPER.networks.map((n) => n.url),
 });
 
 export const website = (): Node => ({
@@ -67,7 +78,7 @@ export const article = (post: Post, images: string[]): Node => ({
   author:
     post.author === SITE.newsroom
       ? { '@type': 'Organization', name: SITE.newsroom, url: absolute('/fr/a-propos/') }
-      : { '@type': 'Person', name: post.author },
+      : { '@type': 'Person', name: post.author, ...(post.author === SITE.publisher ? { url: `${absolute('/fr/a-propos/')}#developpeur` } : {}) },
   publisher: { '@id': ORG_ID() },
   isPartOf: { '@id': SITE_ID() },
   ...(post.data.sources.length

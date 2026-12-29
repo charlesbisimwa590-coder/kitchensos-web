@@ -22,6 +22,8 @@ export const GET: APIRoute = async () => {
 - [Fonctions et captures d'écran](${absolute('/fr/application/')})
 - [À propos et méthode de vérification](${absolute('/fr/a-propos/')})
 - [Politique de confidentialité](${absolute('/fr/confidentialite/')})
+- [Privacy policy, in English](${absolute('/en/privacy/')})
+- [Le développeur, ${SITE.publisher}](${absolute('/fr/a-propos/')}#developpeur)
 
 ## Articles
 

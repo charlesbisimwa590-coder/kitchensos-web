@@ -2,11 +2,27 @@
 import { Picture } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
 import fouet from '../../assets/blog/farine-fouet.jpg';
-import { SITE } from '../../config/site';
+import ecran from '../../assets/app/ecran-accueil.png';
+import BrandIcon from '../../components/BrandIcon.astro';
+import Icon from '../../components/Icon.astro';
+import { DEVELOPER, LEGAL, SITE } from '../../config/site';
+import { organization, person } from '../../lib/schema';
 import { href } from '../../lib/url';
+
+const services = [
+  { icon: 'school', name: 'Formation', text: "Prendre en main des outils numériques et d'intelligence artificielle." },
+  { icon: 'cloud', name: 'Développement SaaS', text: 'Des logiciels en ligne, accessibles depuis un navigateur.' },
+  { icon: 'globe', name: 'Développement Web', text: 'Des sites rapides, lisibles sur téléphone et accessibles.' },
+  { icon: 'layers', name: "Développement d'applications", text: 'Des outils conçus autour d\'un besoin précis.' },
+  { icon: 'phone', name: "Développement d'applications mobiles", text: "Des applications comme KitchenSOS, réalisée avec Flutter." },
+  { icon: 'support', name: 'Conseil en informatique', text: 'Clarifier un besoin et choisir des outils adaptés.' },
+  { icon: 'document', name: "Gestion de contenu d'entreprise", text: 'Organiser, publier et tenir à jour des contenus.' },
+] as const;
+const tel = `tel:${LEGAL.phone!.replace(/\s/g, '')}`;
 ---
 <Page lang="fr" path="/fr/a-propos/" crumb="À propos" heading="Une aide de cuisine qui montre ses sources"
-  title="À propos de KitchenSOS : mission et méthode" description="Pourquoi KitchenSOS existe, comment ses données et ses articles sont vérifiés, et qui édite l'application et le blog."
+  title="À propos de KitchenSOS : mission et méthode" description="Pourquoi KitchenSOS existe, comment ses données sont vérifiées, et qui est Charles Bisimwa, son développeur : parcours, services et contact."
+  nodes={[organization(), person()]}
   lead="KitchenSOS part d'un constat simple : une recette s'arrête souvent sur un détail, et la réponse trouvée à la hâte n'indique presque jamais d'où elle vient.">
   <figure class="post-cover" style="margin-bottom: 3rem">
     <Picture src={fouet} alt="Fouet posé dans un saladier de farine" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1216, 1600]} sizes="(min-width: 80rem) 76rem, 92vw" loading="eager" />
@@ -26,8 +42,88 @@ import { href } from '../../lib/url';
     <p>Le blog prolonge l'application avec des guides plus complets. Les articles signés « {SITE.newsroom} » sont des contenus éditoriaux de KitchenSOS. Ils ne sont pas rédigés par un médecin ni par un diététicien. Les sujets de nutrition et de sécurité alimentaire renvoient aux organismes compétents, cités en fin d'article.</p>
     <p>Une erreur nous a échappé ? <a href={href('/fr/contact/')}>Signalez-la</a> avec, si possible, une source : l'article sera corrigé et sa date de mise à jour affichée.</p>
     <h2>L'éditeur</h2>
-    <p>KitchenSOS, l'application et ce site, est développé et édité par {SITE.publisher}. La première version de l'application est destinée à Android.</p>
+    <p>KitchenSOS, l'application et ce site, est développé et édité par <a href="#developpeur">{SITE.publisher}</a>. La première version de l'application est destinée à Android.</p>
     <p><a href={href('/fr/application/')}>Voir ce que fait l'application</a></p>
   </div>
   <div style="padding-bottom: var(--section)"></div>
+
+  <Fragment slot="after">
+    <section class="section on-forest" id="developpeur" aria-labelledby="developpeur-titre">
+      <div class="wrap dev">
+        {/* Emplacement du portrait : les initiales, tant qu'aucune photo n'est fournie. */}
+        <p class="dev__photo" aria-hidden="true">{DEVELOPER.initials}</p>
+        <div class="dev__text">
+          <p class="dev__over">Le développeur</p>
+          <h2 id="developpeur-titre">{SITE.publisher}</h2>
+          <p class="lead">{DEVELOPER.role}</p>
+          <p class="actions">
+            <a class="btn btn--gold" href="#contact-developpeur">Entrer en contact</a>
+            <a class="btn btn--line" href="#projet">Voir le projet KitchenSOS</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="parcours">
+      <div class="wrap split">
+        <h2 id="parcours">Entre la médecine et le numérique</h2>
+        <div class="prose">
+          <p>Passionné par les sciences, les technologies et l'innovation, je construis un parcours à la croisée de la médecine et du numérique. J'étudie la médecine à l'Université Catholique de Bukavu (UCB), en République démocratique du Congo, et je conçois des solutions numériques.</p>
+          <h3>Le numérique</h3>
+          <p>Je m'intéresse particulièrement au développement web et logiciel, à la création d'applications, à l'intelligence artificielle, à l'ingénierie de prompts et à l'automatisation des processus. J'explore ce que les technologies modernes permettent pour résoudre des problèmes concrets.</p>
+          <h3>La médecine</h3>
+          <p>Je développe mes connaissances scientifiques et cliniques, avec un intérêt particulier pour la compréhension des maladies, le raisonnement médical et l'amélioration de la prise en charge des patients.</p>
+          <h3>Là où les deux se rencontrent</h3>
+          <p>La santé numérique, l'intelligence artificielle appliquée à la médecine, les outils éducatifs et les solutions qui améliorent l'apprentissage et les pratiques professionnelles : c'est ce qui m'attire le plus. En parallèle, je crée du contenu pédagogique sur les outils d'intelligence artificielle et les technologies numériques.</p>
+          <blockquote><p><strong>Ma vision :</strong> mettre la technologie, la connaissance et l'innovation au service de solutions qui apportent une réelle valeur aux individus, aux entreprises et au secteur de la santé.</p></blockquote>
+          <p><a href={href('/fr/blog/portrait-charles-bisimwa/')}>Lire le portrait complet sur le blog</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="services">
+      <div class="wrap">
+        <h2 id="services">Services proposés</h2>
+        <p class="lead" style="margin-top: 1rem">Les domaines dans lesquels je peux vous accompagner. Chaque demande commence par un échange sur votre besoin.</p>
+        <ul class="services">
+          {services.map((s) => <li><Icon name={s.icon} /><h3>{s.name}</h3><p>{s.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projet" aria-labelledby="projet-titre">
+      <div class="wrap project">
+        <div class="stack">
+          <h2 id="projet-titre">Un projet réel : KitchenSOS</h2>
+          <p class="lead">Une application d'assistance culinaire réalisée avec Flutter. Elle fonctionne hors connexion, en français et en anglais.</p>
+          <ul class="project__list">
+            <li>Conversion des masses, des volumes et des températures</li>
+            <li>Substitutions d'ingrédients, avec leurs sources</li>
+            <li>Préférences alimentaires et allergènes à exclure</li>
+            <li>Guide de cuisson, favoris et historique</li>
+          </ul>
+          <p class="actions">
+            <a class="btn" href={href('/fr/application/')}>Découvrir l'application</a>
+            <a class="btn btn--line" href={DEVELOPER.repository}><BrandIcon name="github" />Code de ce site</a>
+          </p>
+        </div>
+        <div class="phone project__shot"><Picture src={ecran} alt="Écran d'accueil de KitchenSOS avec ses accès aux conversions, aux substitutions et au guide de cuisson" formats={['avif']} fallbackFormat="webp" widths={[280, 420, 560]} sizes="17.5rem" /></div>
+      </div>
+    </section>
+
+    <section class="section on-forest" id="contact-developpeur" aria-labelledby="contact-titre">
+      <div class="wrap">
+        <h2 id="contact-titre">Travaillons ensemble</h2>
+        <p class="lead" style="margin-top: 1rem">Je suis ouvert aux collaborations, aux projets numériques, aux échanges professionnels et aux occasions d'apprendre.</p>
+        <ul class="reach">
+          <li><a href={`mailto:${SITE.email}`}><Icon name="mail" /><span><span class="reach__k">E-mail</span>{SITE.email}</span></a></li>
+          <li><a href={tel}><Icon name="call" /><span><span class="reach__k">Téléphone</span>{LEGAL.phone}</span></a></li>
+        </ul>
+        <h3 id="reseaux">Me suivre</h3>
+        <ul class="networks" aria-labelledby="reseaux">
+          {DEVELOPER.networks.map((n) => <li><a href={n.url} rel="me"><BrandIcon name={n.icon} />{n.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  </Fragment>
 </Page>

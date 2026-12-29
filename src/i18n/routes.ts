@@ -10,7 +10,7 @@ export const PAGES = {
   app: { fr: '/fr/application/' },
   about: { fr: '/fr/a-propos/' },
   contact: { fr: '/fr/contact/' },
-  privacy: { fr: '/fr/confidentialite/' },
+  privacy: { fr: '/fr/confidentialite/', en: '/en/privacy/' },
   legal: { fr: '/fr/mentions-legales/' },
   credits: { fr: '/fr/credits-photos/' },
 } satisfies Record<string, Partial<Record<Lang, string>>>;

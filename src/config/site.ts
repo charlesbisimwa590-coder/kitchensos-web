@@ -56,4 +56,20 @@ export const APP_FACTS = {
   historyEntries: 100,
 } as const;
 
+/** Présentation du développeur : liens publics, à garder identiques à ceux de l'application. */
+export const DEVELOPER = {
+  /** Portrait facultatif, à placer dans src/assets/brand. Sans photo, la page affiche les initiales. */
+  initials: 'CB',
+  role: "Développeur Web, Mobile & IA. Étudiant en médecine à l'Université Catholique de Bukavu (UCB).",
+  repository: 'https://github.com/charlesbisimwa590-coder/kitchensos-web',
+  networks: [
+    { icon: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/charles-bisimwa/' },
+    { icon: 'github', name: 'GitHub', url: 'https://github.com/charlesbisimwa590-coder' },
+    { icon: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@Charlesbisimwa72' },
+    { icon: 'tiktok', name: 'TikTok', url: 'https://www.tiktok.com/@charles_bisimwa.ai' },
+    { icon: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/charlesbisimwa72/' },
+    { icon: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61585483540408' },
+  ],
+} as const;
+
 export const POSTS_PER_PAGE = 9;

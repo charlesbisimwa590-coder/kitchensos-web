@@ -3,19 +3,26 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/kitchensos-icone.png';
 import Icon from './Icon.astro';
 import { SITE } from '../config/site';
-import { UI, type Lang } from '../i18n/ui';
-import { blogPath, pagePath } from '../i18n/routes';
+import { DEFAULT_LANG, UI, type Lang } from '../i18n/ui';
+import { blogPath, pagePath, type PageKey } from '../i18n/routes';
+import { blogLangs } from '../lib/posts';
 import { href } from '../lib/url';
 export interface Props { lang: Lang; path: string; alternate?: { lang: Lang; path: string } | undefined }
 const { lang, path, alternate } = Astro.props;
 const t = UI[lang];
-const home = pagePath('home', lang) ?? blogPath(lang);
+const hasBlog = (await blogLangs()).includes(lang);
+const home = pagePath('home', lang) ?? (hasBlog ? blogPath(lang) : pagePath('home', DEFAULT_LANG)!);
+/** Sans version dans cette langue, le lien mène à la page française, signalée par hreflang. */
+const link = (key: PageKey, label: string) => {
+  const own = pagePath(key, lang);
+  return { label, path: own ?? pagePath(key, DEFAULT_LANG)!, hreflang: own ? undefined : DEFAULT_LANG };
+};
 const items = [
-  { label: t.app, path: pagePath('app', lang) },
-  { label: t.blog, path: blogPath(lang) },
-  { label: t.about, path: pagePath('about', lang) },
-  { label: t.contact, path: pagePath('contact', lang) },
-].filter((i): i is { label: string; path: string } => !!i.path);
+  link('app', t.app),
+  { label: t.blog, path: blogPath(hasBlog ? lang : DEFAULT_LANG), hreflang: hasBlog ? undefined : DEFAULT_LANG },
+  link('about', t.about),
+  link('contact', t.contact),
+];
 ---
 <header class="header">
   <div class="wrap header__in">
@@ -27,7 +34,7 @@ const items = [
     <nav class="nav" id="nav" aria-label={t.mainNav}>
       <ul class="nav__list">
         {items.map((i) => (
-          <li><a href={href(i.path)} aria-current={path === i.path ? 'page' : path.startsWith(i.path) ? 'true' : undefined}>{i.label}</a></li>
+          <li><a href={href(i.path)} hreflang={i.hreflang} aria-current={path === i.path ? 'page' : path.startsWith(i.path) ? 'true' : undefined}>{i.label}{i.hreflang && ` (${i.hreflang.toUpperCase()})`}</a></li>
         ))}
         {alternate && <li><a href={href(alternate.path)} hreflang={alternate.lang} lang={alternate.lang}>{t.readIn}</a></li>}
       </ul>
