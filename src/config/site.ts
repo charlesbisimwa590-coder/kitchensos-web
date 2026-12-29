@@ -24,13 +24,15 @@ if (PLAY_STORE_URL !== null && !(PLAY_STORE_URL as string).startsWith(PLAY_PREFI
  * Informations légales à confirmer par l'éditeur avant publication.
  * Une valeur `null` n'est pas affichée sur le site et est signalée par `npm run verify`.
  */
-export const LEGAL: Record<'status' | 'address' | 'country', string | null> = {
+export const LEGAL: Record<'status' | 'address' | 'country' | 'phone', string | null> = {
   /** Statut de l'éditeur, par exemple « particulier » ou « entreprise individuelle ». */
-  status: null,
+  status: 'Particulier',
   /** Adresse postale à publier, si la loi applicable l'exige. */
   address: null,
   /** Pays d'établissement, qui détermine le droit applicable. */
-  country: null,
+  country: 'République démocratique du Congo',
+  /** Numéro de téléphone publié, au format international. */
+  phone: '+243 856 748 435',
 };
 
 /** Codes de validation Search Console et Bing Webmaster Tools (facultatifs, non secrets). */
