@@ -12,10 +12,12 @@ import { href } from '../../lib/url';
       {LEGAL.status && <><dt>Statut</dt><dd>{LEGAL.status}</dd></>}
       {LEGAL.address && <><dt>Adresse</dt><dd>{LEGAL.address}</dd></>}
       {LEGAL.country && <><dt>Pays</dt><dd>{LEGAL.country}</dd></>}
-      <dt>Responsable de la publication</dt><dd>{SITE.publisher}</dd>
+      <dt>Directeur de publication</dt><dd>{SITE.publisher}</dd>
+      <dt>Responsable de la rédaction</dt><dd>{SITE.publisher}</dd>
       <dt>Contact</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
       {LEGAL.phone && <><dt>Téléphone</dt><dd><a href={`tel:${LEGAL.phone.replaceAll(' ', '')}`}>{LEGAL.phone}</a></dd></>}
     </dl>
+    {!LEGAL.address && <p class="note">Ces mentions sont encore incomplètes : l'adresse de l'éditeur n'y figure pas pour le moment.</p>}
     <h2>Hébergeur</h2>
     <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Service : <a href="https://pages.github.com/">GitHub Pages</a>.</p>
     <h2>Contenus et droits</h2>
