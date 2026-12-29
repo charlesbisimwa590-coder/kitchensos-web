@@ -73,6 +73,8 @@ for (const [page, source] of html) {
     previous = Number(level);
   }
 
+  if (!redirect && !noindex && !source.includes('application/ld+json')) fail(page, 'données structurées absentes');
+
   const canonical = tags(body, 'link').find((l) => l.rel === 'canonical')?.href;
   if (!redirect && !noindex) {
     if (canonical !== url.href) fail(page, `canonical incorrect : ${canonical}`);
@@ -91,6 +93,9 @@ for (const [page, source] of html) {
     try {
       const data = JSON.parse(json);
       if (data['@context'] !== 'https://schema.org' || !Array.isArray(data['@graph'])) fail(page, 'JSON-LD sans contexte ou sans graphe');
+      const types = (data['@graph'] ?? []).map((n) => n['@type']);
+      if (!types.some((t) => /Page$/.test(t) && t !== 'FAQPage')) fail(page, 'JSON-LD sans page');
+      for (const t of ['Person', 'Organization', 'WebSite']) if (types.filter((x) => x === t).length !== 1) fail(page, `JSON-LD : il faut exactement un ${t}`);
       for (const node of data['@graph'] ?? []) {
         if (node['@type'] === 'Article') for (const k of ['headline', 'image', 'datePublished', 'author', 'publisher']) if (!node[k]) fail(page, `Article sans ${k}`);
         if (node['@type'] === 'BreadcrumbList') for (const i of node.itemListElement) if (resolve(i.item, url)?.missing) fail(page, `fil d'Ariane cassé : ${i.item}`);
@@ -135,8 +140,8 @@ const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =
 for (const loc of locs) if (!canonicals.has(loc)) fail('sitemap.xml', `URL non indexable ou absente : ${loc}`);
 for (const c of canonicals.keys()) if (!locs.includes(c)) fail('sitemap.xml', `page oubliée : ${c}`);
 if (new Set(locs).size !== locs.length) fail('sitemap.xml', 'URL en double');
-for (const f of ['404.html', 'llms.txt', 'fr/blog/rss.xml', 'fr/blog/recherche.json']) if (!fileSet.has(f)) fail(f, 'fichier absent');
-for (const [, u] of read('llms.txt').matchAll(/\]\((https:[^)]+)\)/g)) if (resolve(u, root)?.missing) fail('llms.txt', `lien cassé ${u}`);
+for (const f of ['404.html', 'llms.txt', 'llms-full.txt', 'fr/blog/rss.xml', 'fr/blog/recherche.json']) if (!fileSet.has(f)) fail(f, 'fichier absent');
+for (const f of ['llms.txt', 'llms-full.txt']) for (const [, u] of read(f).matchAll(/\]\((https:[^)]+)\)/g)) if (resolve(u, root)?.missing) fail(f, `lien cassé ${u}`);
 for (const item of JSON.parse(read('fr/blog/recherche.json'))) if (resolve(item.url, root)?.missing) fail('recherche.json', `lien cassé ${item.url}`);
 
 // Pages CMS : chaque champ du formulaire doit exister dans le schéma, et inversement.

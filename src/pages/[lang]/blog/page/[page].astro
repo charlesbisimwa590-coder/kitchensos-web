@@ -6,7 +6,7 @@ import { POSTS_PER_PAGE } from '../../../../config/site';
 import { UI, fill, type Lang } from '../../../../i18n/ui';
 import { blogPath, pagePath } from '../../../../i18n/routes';
 import { blogLangs, getActiveCategories, getPosts } from '../../../../lib/posts';
-import { breadcrumbs, graph } from '../../../../lib/schema';
+import { breadcrumbs } from '../../../../lib/schema';
 
 /** La page 1 est l'accueil du blog : seules les pages 2 et suivantes sont produites ici. */
 export async function getStaticPaths() {
@@ -27,7 +27,7 @@ const home = pagePath('home', lang);
 const crumbs = [...(home ? [{ name: t.home, path: home }] : []), { name: t.blog, path: blogPath(lang) }, { name: label, path }];
 const posts = (await getPosts(lang)).slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE);
 ---
-<Base lang={lang} path={path} title={`${t.blogTitle}, ${label.toLowerCase()}`} description={`${label}. ${t.blogDescription}`} translations={{ [lang]: path }} schema={graph(breadcrumbs(crumbs))}>
+<Base lang={lang} path={path} title={`${t.blogTitle}, ${label.toLowerCase()}`} description={`${label}. ${t.blogDescription}`} translations={{ [lang]: path }} pageType="CollectionPage" nodes={[breadcrumbs(crumbs)]}>
   <div class="wrap">
     <header class="page-head"><Breadcrumbs lang={lang} items={crumbs} /><h1>{t.blogTitle}, {label.toLowerCase()}</h1></header>
     <BlogList lang={lang} posts={posts} categories={await getActiveCategories(lang)}

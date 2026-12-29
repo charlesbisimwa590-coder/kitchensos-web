@@ -12,7 +12,7 @@ import ecranGuide from '../../assets/app/ecran-guide.png';
 import ecranSombre from '../../assets/app/ecran-parametres-sombre.png';
 import ecranSubstitutions from '../../assets/app/ecran-substitutions.png';
 import { APP_FACTS as F, PLAY_STORE_URL } from '../../config/site';
-import { breadcrumbs, graph, organization, softwareApplication } from '../../lib/schema';
+import { breadcrumbs, faqPage, softwareApplication } from '../../lib/schema';
 import { href } from '../../lib/url';
 
 const path = '/fr/application/';
@@ -27,7 +27,7 @@ const faq = [
 ];
 ---
 <Base lang="fr" path={path} title="L'application KitchenSOS : fonctions et captures d'écran" description={description} translations={{ fr: path }}
-  schema={graph(organization(), softwareApplication(description, PLAY_STORE_URL), breadcrumbs(crumbs))}>
+  nodes={[softwareApplication(description, PLAY_STORE_URL), breadcrumbs(crumbs), ...faqPage(faq)]}>
   <div class="wrap">
     <header class="page-head">
       <Breadcrumbs lang="fr" items={crumbs} />

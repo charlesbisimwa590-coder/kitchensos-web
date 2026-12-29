@@ -4,8 +4,8 @@ import { SITE } from '../../config/site';
 import { href } from '../../lib/url';
 const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 ---
-<Page lang="fr" path="/fr/contact/" crumb="Contact" heading="Écrire à KitchenSOS" title="Contact | KitchenSOS"
-  description="Une question sur l'application, une erreur dans un article ou une proposition ? Écrivez à KitchenSOS par e-mail."
+<Page lang="fr" path="/fr/contact/" crumb="Contact" heading="Écrire à KitchenSOS" title="Contacter KitchenSOS et Charles Bisimwa" type="ContactPage"
+  description="Une question sur l'application, une erreur dans un article ou un projet ? Écrivez à Charles Bisimwa, développeur de KitchenSOS, par e-mail."
   lead="Le contact se fait par e-mail. Votre message part de votre propre messagerie : ce site n'enregistre rien.">
   <p><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   <div class="prose" style="padding-block: 2rem var(--section)">

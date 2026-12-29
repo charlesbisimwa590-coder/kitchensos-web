@@ -5,7 +5,7 @@ import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import { UI, type Lang } from '../../../../i18n/ui';
 import { CATEGORY_SEGMENT, blogPath, categoryPath, pagePath } from '../../../../i18n/routes';
 import { blogLangs, getActiveCategories, getPosts } from '../../../../lib/posts';
-import { breadcrumbs, graph } from '../../../../lib/schema';
+import { breadcrumbs } from '../../../../lib/schema';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -25,7 +25,7 @@ const crumbs = [...(home ? [{ name: t.home, path: home }] : []), { name: t.blog,
 const translations: Partial<Record<Lang, string>> = {};
 for (const l of await blogLangs()) if ((await getActiveCategories(l)).some((c) => c.key === key)) translations[l] = categoryPath(l, key);
 ---
-<Base lang={lang} path={path} title={`${category.name} : ${lang === 'fr' ? 'articles et guides' : 'articles and guides'} | KitchenSOS`} description={category.description} translations={translations} schema={graph(breadcrumbs(crumbs))}>
+<Base lang={lang} path={path} title={`${category.name} : ${lang === 'fr' ? 'articles et guides' : 'articles and guides'} | KitchenSOS`} description={category.description} translations={translations} pageType="CollectionPage" nodes={[breadcrumbs(crumbs)]}>
   <div class="wrap">
     <header class="page-head"><Breadcrumbs lang={lang} items={crumbs} /><h1>{category.name}</h1><p class="lead">{category.description}</p></header>
     <BlogList lang={lang} posts={posts} categories={categories} current={key} />

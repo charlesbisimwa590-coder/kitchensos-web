@@ -15,8 +15,16 @@ Aucune technique ne garantit l'indexation, un classement ou une citation par une
 | Données structurées | `src/lib/schema.ts` |
 | `hreflang` si une traduction existe | `src/lib/posts.ts` |
 | `llms.txt` | `src/pages/llms.txt.ts` |
+| Texte complet des articles | `src/pages/llms-full.txt.ts` |
+| Auteur affiché et relié à sa page | `src/pages/[lang]/blog/[slug].astro` |
 
-Types Schema.org : Organization, WebSite, SoftwareApplication, Article et BreadcrumbList. Aucune note ni aucun avis n'est déclaré, car il n'en existe pas.
+Types Schema.org : Organization, WebSite, Person et WebPage (ou AboutPage, ContactPage, CollectionPage) sur chaque page, puis SoftwareApplication, Article, FAQPage et BreadcrumbList selon le contenu. Aucune note ni aucun avis n'est déclaré, car il n'en existe pas.
+
+## Être trouvé pour « Charles Bisimwa »
+
+Le nom figure dans le titre de la page À propos, de la page Contact et du portrait, ainsi que dans le texte de l'accueil. Les données structurées décrivent une seule personne, avec le même identifiant sur tout le site et ses profils publics (`sameAs`). Seules la ville et la province sont publiées, jamais le domicile.
+
+Le lien le plus utile se fait hors du site : ajouter son adresse dans la bio LinkedIn, GitHub, YouTube, TikTok, Instagram et Facebook. Les moteurs confirment ainsi qu'il s'agit de la même personne.
 
 ## Limites du sous-chemin GitHub Pages
 

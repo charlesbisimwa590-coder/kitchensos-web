@@ -6,10 +6,10 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Faq from '../../../components/Faq.astro';
 import PostCard from '../../../components/PostCard.astro';
 import { SITE } from '../../../config/site';
-import { LANGS, UI, fill, formatDate } from '../../../i18n/ui';
+import { DEFAULT_LANG, LANGS, UI, fill, formatDate } from '../../../i18n/ui';
 import { blogPath, categoryPath, pagePath } from '../../../i18n/routes';
 import { getPosts, relatedPosts, translationsOf } from '../../../lib/posts';
-import { article, breadcrumbs, graph, organization, website } from '../../../lib/schema';
+import { article, breadcrumbs, faqPage } from '../../../lib/schema';
 import { href } from '../../../lib/url';
 
 export async function getStaticPaths() {
@@ -37,13 +37,17 @@ const crumbs = [
 ];
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const credit = data.coverCredit;
+const byDeveloper = post.author === SITE.publisher;
+const aboutAuthor = byDeveloper && data.category === 'coulisses';
+const authorPath = `${pagePath('about', DEFAULT_LANG)!}${byDeveloper ? '#developpeur' : ''}`;
 const seoTitle = data.seo.title ?? data.title;
 const correction = `mailto:${SITE.email}?subject=${encodeURIComponent(`KitchenSOS : ${data.title}`)}`;
 ---
 <Base lang={lang} path={post.path} type="article" title={seoTitle.length <= 48 ? `${seoTitle} | ${SITE.name}` : seoTitle} description={data.seo.description ?? data.description}
   translations={await translationsOf(post)} noindex={data.seo.noindex || data.draft} published={data.publishedAt} modified={data.updatedAt}
   image={{ url: shareUrl, alt: data.coverAlt, width: 1200, height: 630 }}
-  schema={graph(article(post, [shareUrl]), breadcrumbs(crumbs), organization(), website())}>
+  author={post.author} aboutPerson={aboutAuthor}
+  nodes={[article(post, [shareUrl]), breadcrumbs(crumbs), ...faqPage(data.faq)]}>
   {data.draft && <p class="draft">{t.draft}</p>}
   <article>
     <div class="wrap">
@@ -52,7 +56,7 @@ const correction = `mailto:${SITE.email}?subject=${encodeURIComponent(`KitchenSO
         <h1>{data.title}</h1>
         <p class="lead">{data.description}</p>
         <p class="meta">
-          <span>{t.by} {post.author}</span>
+          <span>{t.by} {byDeveloper || post.author === SITE.newsroom ? <a rel="author" href={href(authorPath)}>{post.author}</a> : post.author}</span>
           <span>{t.publishedOn} <time datetime={iso(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time></span>
           {data.updatedAt && <span>{t.updatedOn} <time datetime={iso(data.updatedAt)}>{formatDate(data.updatedAt, lang)}</time></span>}
           <span>{fill(t.readingTime, { n: post.minutes })}</span>

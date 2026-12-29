@@ -4,20 +4,21 @@ import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { UI, type Lang } from '../i18n/ui';
 import { pagePath } from '../i18n/routes';
-import { breadcrumbs, graph } from '../lib/schema';
+import { breadcrumbs, type PageType } from '../lib/schema';
 export interface Props {
   lang: Lang; path: string; title: string; description: string; heading: string; crumb: string; lead?: string;
   /** Versions de la page par langue, si elle est traduite. */
   translations?: Partial<Record<Lang, string>>;
-  /** Données structurées supplémentaires. */
-  nodes?: Record<string, unknown>[];
+  type?: PageType;
+  /** Vrai si la page présente le développeur. */
+  about?: boolean;
 }
-const { lang, path, title, description, heading, crumb, lead, nodes = [] } = Astro.props;
+const { lang, path, title, description, heading, crumb, lead, type, about = false } = Astro.props;
 const translations = Astro.props.translations ?? { [lang]: path };
 const home = pagePath('home', lang);
 const items = [...(home ? [{ name: UI[lang].home, path: home }] : []), { name: crumb, path }];
 ---
-<Base lang={lang} path={path} title={title} description={description} translations={translations} schema={graph(breadcrumbs(items), ...nodes)}>
+<Base lang={lang} path={path} title={title} description={description} translations={translations} pageType={type} aboutPerson={about} nodes={[breadcrumbs(items)]}>
   <div class="wrap">
     <header class="page-head">
       <Breadcrumbs lang={lang} items={items} />

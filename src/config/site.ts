@@ -28,7 +28,7 @@ export const LEGAL: Record<'status' | 'address' | 'country' | 'phone', string | 
   /** Statut de l'éditeur, par exemple « particulier » ou « entreprise individuelle ». */
   status: 'Particulier',
   /** Adresse postale à publier, si la loi applicable l'exige. */
-  address: null,
+  address: 'Bukavu, Sud-Kivu',
   /** Pays d'établissement, qui détermine le droit applicable. */
   country: 'République démocratique du Congo',
   /** Numéro de téléphone publié, au format international. */
@@ -61,7 +61,11 @@ export const DEVELOPER = {
   /** Portrait facultatif, à placer dans src/assets/brand. Sans photo, la page affiche les initiales. */
   initials: 'CB',
   role: "Développeur Web, Mobile & IA. Étudiant en médecine à l'Université Catholique de Bukavu (UCB).",
-  repository: 'https://github.com/charlesbisimwa590-coder/kitchensos-web',
+  jobTitle: 'Développeur Web, Mobile & IA',
+  university: { name: 'Université Catholique de Bukavu', short: 'UCB' },
+  city: 'Bukavu',
+  countryCode: 'CD',
+  topics: ['Développement web', "Développement d'applications mobiles", 'Intelligence artificielle', 'Ingénierie de prompts', 'Automatisation des processus', 'Santé numérique', 'Médecine'],
   networks: [
     { icon: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/charles-bisimwa/' },
     { icon: 'github', name: 'GitHub', url: 'https://github.com/charlesbisimwa590-coder' },

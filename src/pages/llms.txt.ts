@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { APP_FACTS as F, PLAY_STORE_URL, SITE } from '../config/site';
+import { APP_FACTS as F, DEVELOPER as D, PLAY_STORE_URL, SITE } from '../config/site';
 import { getPosts } from '../lib/posts';
 import { absolute } from '../lib/url';
 
@@ -17,13 +17,25 @@ export const GET: APIRoute = async () => {
 - Données de la version ${F.version} : ${F.ingredients} ingrédients, ${F.documentedSubstitutions} substitutions documentées, ${F.equivalences} équivalences volume-poids, ${F.guideSheets} fiches de cuisson.
 - Limite : l'application ne garantit jamais l'absence d'un allergène.
 
+## Charles Bisimwa, développeur de KitchenSOS
+
+- Qui : ${D.role} République démocratique du Congo.
+- Domaines : ${D.topics.join(', ')}.
+- Services proposés : formation, développement SaaS, développement web, développement d'applications et d'applications mobiles, conseil en informatique, gestion de contenu d'entreprise.
+- Projet : KitchenSOS, application d'assistance culinaire réalisée avec Flutter.
+- Contact : ${SITE.email}
+- In English: Charles Bisimwa is a web, mobile and AI developer and a medical student at the Université Catholique de Bukavu (UCB), Democratic Republic of the Congo. He created KitchenSOS, an offline cooking assistance app.
+- [Présentation, services et contact](${absolute('/fr/a-propos/')}#developpeur)
+- [Portrait](${absolute('/fr/blog/portrait-charles-bisimwa/')})
+${D.networks.map((n) => `- [${n.name}](${n.url})`).join('\n')}
+
 ## Application
 
 - [Fonctions et captures d'écran](${absolute('/fr/application/')})
 - [À propos et méthode de vérification](${absolute('/fr/a-propos/')})
 - [Politique de confidentialité](${absolute('/fr/confidentialite/')})
 - [Privacy policy, in English](${absolute('/en/privacy/')})
-- [Le développeur, ${SITE.publisher}](${absolute('/fr/a-propos/')}#developpeur)
+- [Texte complet des articles](${absolute('/llms-full.txt')})
 
 ## Articles
 

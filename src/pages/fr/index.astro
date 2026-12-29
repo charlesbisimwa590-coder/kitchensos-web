@@ -12,7 +12,7 @@ import icone from '../../assets/brand/kitchensos-icone.png';
 import credits from '../../lib/ingredient-credits.json';
 import { APP_FACTS, PLAY_STORE_URL, SITE } from '../../config/site';
 import { getPosts } from '../../lib/posts';
-import { graph, organization, softwareApplication, website } from '../../lib/schema';
+import { softwareApplication } from '../../lib/schema';
 import { href } from '../../lib/url';
 
 const description =
@@ -22,7 +22,7 @@ const latest = (await getPosts('fr')).slice(0, 3);
 const post = (slug: string) => href(`/fr/blog/${slug}/`);
 ---
 <Base lang="fr" path="/fr/" title="KitchenSOS : conversions, substitutions et guide de cuisson" description={description} translations={{ fr: '/fr/' }}
-  schema={graph(organization(), website(), softwareApplication(description, PLAY_STORE_URL))}>
+  nodes={[softwareApplication(description, PLAY_STORE_URL)]}>
   <section class="hero">
     <div class="wrap hero__in">
       <div class="hero__text">
@@ -112,6 +112,7 @@ const post = (slug: string) => href(`/fr/blog/${slug}/`);
         <li><h3>Vos choix restent sur le téléphone</h3><p>Préférences, allergènes, favoris et historique sont enregistrés sur l'appareil, sans compte.</p></li>
         <li><h3>Les limites sont affichées</h3><p>Le filtre d'allergènes aide à trier. Il ne garantit jamais qu'un aliment est sans allergène : l'étiquette reste la référence.</p></li>
       </ul>
+      <p style="margin-top: 2.5rem">KitchenSOS est développée et éditée par <a href={href('/fr/a-propos/#developpeur')}>Charles Bisimwa</a>, développeur Web, Mobile &amp; IA et étudiant en médecine à l'Université Catholique de Bukavu.</p>
     </div>
   </section>
 

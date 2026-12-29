@@ -4,7 +4,7 @@ import { LEGAL, SITE } from '../../config/site';
 import { href } from '../../lib/url';
 ---
 <Page lang="fr" path="/fr/mentions-legales/" crumb="Mentions légales" heading="Mentions légales" title="Mentions légales | KitchenSOS"
-  description="Éditeur, hébergeur, droits sur les contenus et limites d'utilisation du site KitchenSOS.">
+  description="Éditeur Charles Bisimwa, adresse, contact, hébergeur, droits sur les contenus et limites d'utilisation du site KitchenSOS.">
   <div class="prose" style="padding-bottom: var(--section)">
     <h2>Éditeur du site</h2>
     <dl>
@@ -17,7 +17,6 @@ import { href } from '../../lib/url';
       <dt>Contact</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
       {LEGAL.phone && <><dt>Téléphone</dt><dd><a href={`tel:${LEGAL.phone.replaceAll(' ', '')}`}>{LEGAL.phone}</a></dd></>}
     </dl>
-    {!LEGAL.address && <p class="note">Ces mentions sont encore incomplètes : l'adresse de l'éditeur n'y figure pas pour le moment.</p>}
     <h2>Hébergeur</h2>
     <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Service : <a href="https://pages.github.com/">GitHub Pages</a>.</p>
     <h2>Contenus et droits</h2>

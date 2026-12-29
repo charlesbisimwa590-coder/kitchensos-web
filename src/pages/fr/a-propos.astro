@@ -6,7 +6,6 @@ import ecran from '../../assets/app/ecran-accueil.png';
 import BrandIcon from '../../components/BrandIcon.astro';
 import Icon from '../../components/Icon.astro';
 import { DEVELOPER, LEGAL, SITE } from '../../config/site';
-import { organization, person } from '../../lib/schema';
 import { href } from '../../lib/url';
 
 const services = [
@@ -21,8 +20,8 @@ const services = [
 const tel = `tel:${LEGAL.phone!.replace(/\s/g, '')}`;
 ---
 <Page lang="fr" path="/fr/a-propos/" crumb="À propos" heading="Une aide de cuisine qui montre ses sources"
-  title="À propos de KitchenSOS : mission et méthode" description="Pourquoi KitchenSOS existe, comment ses données sont vérifiées, et qui est Charles Bisimwa, son développeur : parcours, services et contact."
-  nodes={[organization(), person()]}
+  title="Charles Bisimwa et KitchenSOS : développeur, mission, méthode" description="Pourquoi KitchenSOS existe, comment ses données sont vérifiées, et qui est Charles Bisimwa, son développeur : parcours, services et contact."
+  type="AboutPage" about
   lead="KitchenSOS part d'un constat simple : une recette s'arrête souvent sur un détail, et la réponse trouvée à la hâte n'indique presque jamais d'où elle vient.">
   <figure class="post-cover" style="margin-bottom: 3rem">
     <Picture src={fouet} alt="Fouet posé dans un saladier de farine" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1216, 1600]} sizes="(min-width: 80rem) 76rem, 92vw" loading="eager" />
@@ -104,7 +103,6 @@ const tel = `tel:${LEGAL.phone!.replace(/\s/g, '')}`;
           </ul>
           <p class="actions">
             <a class="btn" href={href('/fr/application/')}>Découvrir l'application</a>
-            <a class="btn btn--line" href={DEVELOPER.repository}><BrandIcon name="github" />Code de ce site</a>
           </p>
         </div>
         <div class="phone project__shot"><Picture src={ecran} alt="Écran d'accueil de KitchenSOS avec ses accès aux conversions, aux substitutions et au guide de cuisson" formats={['avif']} fallbackFormat="webp" widths={[280, 420, 560]} sizes="17.5rem" /></div>
