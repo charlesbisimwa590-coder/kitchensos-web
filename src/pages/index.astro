@@ -1,6 +1,6 @@
 ---
 /** GitHub Pages ne permet pas de redirection serveur : cette page renvoie vers la langue par défaut. */
-import { SITE } from '../config/site';
+import { SITE, VERIFICATION } from '../config/site';
 import { absolute, href } from '../lib/url';
 const target = href('/fr/');
 ---
@@ -12,6 +12,9 @@ const target = href('/fr/');
     <title>{SITE.name}</title>
     <meta name="description" content="Site officiel de KitchenSOS, l'application d'aide à la cuisine." />
     <link rel="canonical" href={absolute('/fr/')} />
+    {/* Search Console et Bing contrôlent cette adresse, racine de la propriété. */}
+    {VERIFICATION.google && <meta name="google-site-verification" content={VERIFICATION.google} />}
+    {VERIFICATION.bing && <meta name="msvalidate.01" content={VERIFICATION.bing} />}
     <meta http-equiv="refresh" content={`0;url=${target}`} />
   </head>
   <body>

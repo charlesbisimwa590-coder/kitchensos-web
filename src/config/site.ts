@@ -37,7 +37,7 @@ export const LEGAL: Record<'status' | 'address' | 'country' | 'phone', string | 
 
 /** Codes de validation Search Console et Bing Webmaster Tools (facultatifs, non secrets). */
 export const VERIFICATION: Record<'google' | 'bing', string | null> = {
-  google: null,
+  google: '80fsrCBXX_4WF_jqroQYJKvanJnyWGfqHpN9TZN2EE8',
   bing: null,
 };
 
