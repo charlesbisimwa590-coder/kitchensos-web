@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/kitchensos-icone.png';
+import Icon from './Icon.astro';
+import { SITE } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+import { blogPath, pagePath } from '../i18n/routes';
+import { href } from '../lib/url';
+export interface Props { lang: Lang; path: string; alternate?: { lang: Lang; path: string } | undefined }
+const { lang, path, alternate } = Astro.props;
+const t = UI[lang];
+const home = pagePath('home', lang) ?? blogPath(lang);
+const items = [
+  { label: t.app, path: pagePath('app', lang) },
+  { label: t.blog, path: blogPath(lang) },
+  { label: t.about, path: pagePath('about', lang) },
+  { label: t.contact, path: pagePath('contact', lang) },
+].filter((i): i is { label: string; path: string } => !!i.path);
+---
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href={href(home)}>
+      <Image src={logo} alt="" width={40} height={40} densities={[1, 2]} loading="eager" />
+      {SITE.name}
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><Icon name="menu" />{t.menu}</button>
+    <nav class="nav" id="nav" aria-label={t.mainNav}>
+      <ul class="nav__list">
+        {items.map((i) => (
+          <li><a href={href(i.path)} aria-current={path === i.path ? 'page' : path.startsWith(i.path) ? 'true' : undefined}>{i.label}</a></li>
+        ))}
+        {alternate && <li><a href={href(alternate.path)} hreflang={alternate.lang} lang={alternate.lang}>{t.readIn}</a></li>}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('nav');
+  if (button && nav) {
+    const setOpen = (open: boolean) => {
+      nav.toggleAttribute('data-open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => setOpen(!nav.hasAttribute('data-open')));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

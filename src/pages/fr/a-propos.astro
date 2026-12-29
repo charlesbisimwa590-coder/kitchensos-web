@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import fouet from '../../assets/blog/farine-fouet.jpg';
+import { SITE } from '../../config/site';
+import { href } from '../../lib/url';
+---
+<Page lang="fr" path="/fr/a-propos/" crumb="À propos" heading="Une aide de cuisine qui montre ses sources"
+  title="À propos de KitchenSOS : mission et méthode" description="Pourquoi KitchenSOS existe, comment ses données et ses articles sont vérifiés, et qui édite l'application et le blog."
+  lead="KitchenSOS part d'un constat simple : une recette s'arrête souvent sur un détail, et la réponse trouvée à la hâte n'indique presque jamais d'où elle vient.">
+  <figure class="post-cover" style="margin-bottom: 3rem">
+    <Picture src={fouet} alt="Fouet posé dans un saladier de farine" formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1216, 1600]} sizes="(min-width: 80rem) 76rem, 92vw" loading="eager" />
+    <figcaption>Photo : Veganbaking.net, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Rye_Flour_(5811761026).jpg">Wikimedia Commons</a>, recadrée.</figcaption>
+  </figure>
+  <div class="prose">
+    <h2>La mission</h2>
+    <p>Aider chacun à terminer sa recette, avec les ingrédients et les ustensiles qu'il a sous la main. Convertir une mesure, remplacer un ingrédient, vérifier une température : la réponse doit être rapide, lisible et honnête sur ses limites.</p>
+    <p>L'application a été pensée pour fonctionner sans connexion, parce qu'une cuisine n'a pas toujours un bon réseau. Elle existe en français et en anglais, avec les unités métriques et américaines.</p>
+    <h2>La méthode</h2>
+    <ul>
+      <li><strong>Une source par information.</strong> Les substitutions s'appuient notamment sur des services de vulgarisation universitaires américains et sur l'association FARE. Les températures viennent de la FDA, de Santé Canada et de la Food Standards Agency.</li>
+      <li><strong>Le doute est affiché.</strong> Une donnée partielle est signalée comme telle. Une donnée sans source fiable n'est pas recommandée.</li>
+      <li><strong>Pas de promesse médicale.</strong> KitchenSOS informe et ne remplace ni un professionnel de santé, ni l'étiquette d'un produit.</li>
+    </ul>
+    <h2>Le blog</h2>
+    <p>Le blog prolonge l'application avec des guides plus complets. Les articles signés « {SITE.newsroom} » sont des contenus éditoriaux de KitchenSOS. Ils ne sont pas rédigés par un médecin ni par un diététicien. Les sujets de nutrition et de sécurité alimentaire renvoient aux organismes compétents, cités en fin d'article.</p>
+    <p>Une erreur nous a échappé ? <a href={href('/fr/contact/')}>Signalez-la</a> avec, si possible, une source : l'article sera corrigé et sa date de mise à jour affichée.</p>
+    <h2>L'éditeur</h2>
+    <p>KitchenSOS, l'application et ce site, est développé et édité par {SITE.publisher}. La première version de l'application est destinée à Android.</p>
+    <p><a href={href('/fr/application/')}>Voir ce que fait l'application</a></p>
+  </div>
+  <div style="padding-bottom: var(--section)"></div>
+</Page>

@@ -1,0 +1,6 @@
+# Fins de ligne identiques sous Windows, dans Pages CMS et sur GitHub Actions.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary

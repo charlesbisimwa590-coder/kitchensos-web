@@ -1,0 +1,24 @@
+---
+import { Picture } from 'astro:assets';
+import { UI, fill, formatDate } from '../i18n/ui';
+import type { Post } from '../lib/posts';
+import { href } from '../lib/url';
+export interface Props { post: Post; heading?: 'h2' | 'h3'; eager?: boolean; description?: boolean; sizes?: string | undefined }
+const { post, heading: Heading = 'h2', eager = false, description = true, sizes = '(min-width: 64rem) 24rem, (min-width: 40rem) 46vw, 92vw' } = Astro.props;
+const t = UI[post.lang];
+---
+<article class="card">
+  <div class="card__img">
+    <Picture src={post.data.cover} alt="" formats={['avif']} fallbackFormat="webp" widths={[360, 540, 760, 1100]} sizes={sizes} width={1100} height={733} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  </div>
+  <div class="card__body">
+    <Heading><a href={href(post.path)}>{post.data.title}</a></Heading>
+    {description && <p class="card__desc">{post.data.description}</p>}
+    <p class="meta">
+      <strong>{post.category.name}</strong>
+      <time datetime={post.data.publishedAt.toISOString().slice(0, 10)}>{formatDate(post.data.publishedAt, post.lang)}</time>
+      <span>{fill(t.readingTime, { n: post.minutes })}</span>
+      {post.data.draft && <span>{t.draft}</span>}
+    </p>
+  </div>
+</article>

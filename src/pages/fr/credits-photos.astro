@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Page from '../../layouts/Page.astro';
+import credits from '../../lib/ingredient-credits.json';
+import { getPosts } from '../../lib/posts';
+import { href } from '../../lib/url';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/ingredients/*.webp', { eager: true });
+const covers = (await getPosts('fr')).filter((p) => p.data.coverCredit.author);
+---
+<Page lang="fr" path="/fr/credits-photos/" crumb="Crédits photos" heading="Crédits photos" title="Crédits photos | KitchenSOS"
+  description="Auteurs, licences et sources des photographies utilisées sur le site KitchenSOS."
+  lead="Merci aux photographes qui partagent leur travail sous licence libre. Les images ont été recadrées, redimensionnées et converties pour le web ; les adaptations d'œuvres CC BY-SA restent sous la même licence.">
+  <h2 style="margin-bottom: 1.5rem">Ingrédients</h2>
+  <ul class="credits">
+    {credits.map((c) => (
+      <li>
+        <Image src={photos[`../../assets/ingredients/${c.file}.webp`]!.default} alt="" width={72} height={72} densities={[1, 2]} />
+        <p><strong>{c.name.fr}</strong><br />« <a href={c.sourceUrl}>{c.title}</a> », {c.author}, {c.licenseUrl ? <a href={c.licenseUrl}>{c.license}</a> : c.license}</p>
+      </li>
+    ))}
+  </ul>
+  <h2 style="margin-block: 3rem 1.5rem">Articles et pages</h2>
+  <ul class="credits" style="padding-bottom: var(--section)">
+    {covers.map((p) => (
+      <li>
+        <Image src={p.data.cover} alt="" width={72} height={72} densities={[1, 2]} />
+        <p>
+          <strong><a href={href(p.path)}>{p.data.title}</a></strong><br />
+          {p.data.coverCredit.author}
+          {p.data.coverCredit.license && <>, {p.data.coverCredit.licenseUrl ? <a href={p.data.coverCredit.licenseUrl}>{p.data.coverCredit.license}</a> : p.data.coverCredit.license}</>}
+          {p.data.coverCredit.sourceUrl && <>, <a href={p.data.coverCredit.sourceUrl}>page d'origine</a></>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Page>

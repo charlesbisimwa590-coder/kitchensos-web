@@ -1,0 +1,21 @@
+---
+/** Page éditoriale simple : fil d'Ariane, titre, introduction, contenu. */
+import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { UI, type Lang } from '../i18n/ui';
+import { pagePath } from '../i18n/routes';
+import { breadcrumbs, graph } from '../lib/schema';
+export interface Props { lang: Lang; path: string; title: string; description: string; heading: string; crumb: string; lead?: string }
+const { lang, path, title, description, heading, crumb, lead } = Astro.props;
+const items = [{ name: UI[lang].home, path: pagePath('home', lang)! }, { name: crumb, path }];
+---
+<Base lang={lang} path={path} title={title} description={description} translations={{ [lang]: path }} schema={graph(breadcrumbs(items))}>
+  <div class="wrap">
+    <header class="page-head">
+      <Breadcrumbs lang={lang} items={items} />
+      <h1>{heading}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+    <slot />
+  </div>
+</Base>

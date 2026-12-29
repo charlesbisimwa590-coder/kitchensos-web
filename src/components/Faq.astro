@@ -1,0 +1,6 @@
+---
+export interface Props { items: { question: string; answer: string }[] }
+---
+<div class="faq">
+  {Astro.props.items.map((i) => <details><summary>{i.question}</summary><p>{i.answer}</p></details>)}
+</div>

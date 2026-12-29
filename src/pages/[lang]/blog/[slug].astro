@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Faq from '../../../components/Faq.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { SITE } from '../../../config/site';
+import { LANGS, UI, fill, formatDate } from '../../../i18n/ui';
+import { blogPath, categoryPath, pagePath } from '../../../i18n/routes';
+import { getPosts, relatedPosts, translationsOf } from '../../../lib/posts';
+import { article, breadcrumbs, graph, organization, website } from '../../../lib/schema';
+import { href } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(LANGS.map((lang) => getPosts(lang)));
+  return all.flatMap((posts) =>
+    posts.map((post, i) => ({
+      params: { lang: post.lang, slug: post.slug },
+      props: { post, newer: posts[i - 1], older: posts[i + 1], related: relatedPosts(post, posts) },
+    })),
+  );
+}
+const { post, newer, older, related } = Astro.props;
+const { lang, data } = post;
+const t = UI[lang];
+const { Content, headings } = await render(post.entry);
+const toc = headings.filter((h) => h.depth === 2);
+const share = await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+const shareUrl = new URL(share.src, Astro.site).href;
+const home = pagePath('home', lang);
+const crumbs = [
+  ...(home ? [{ name: t.home, path: home }] : []),
+  { name: t.blog, path: blogPath(lang) },
+  { name: post.category.name, path: categoryPath(lang, post.category.key) },
+  { name: data.title, path: post.path },
+];
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const credit = data.coverCredit;
+const seoTitle = data.seo.title ?? data.title;
+const correction = `mailto:${SITE.email}?subject=${encodeURIComponent(`KitchenSOS : ${data.title}`)}`;
+---
+<Base lang={lang} path={post.path} type="article" title={seoTitle.length <= 48 ? `${seoTitle} | ${SITE.name}` : seoTitle} description={data.seo.description ?? data.description}
+  translations={await translationsOf(post)} noindex={data.seo.noindex || data.draft} published={data.publishedAt} modified={data.updatedAt}
+  image={{ url: shareUrl, alt: data.coverAlt, width: 1200, height: 630 }}
+  schema={graph(article(post, [shareUrl]), breadcrumbs(crumbs), organization(), website())}>
+  {data.draft && <p class="draft">{t.draft}</p>}
+  <article>
+    <div class="wrap">
+      <header class="post-head">
+        <Breadcrumbs lang={lang} items={crumbs.slice(0, -1)} />
+        <h1>{data.title}</h1>
+        <p class="lead">{data.description}</p>
+        <p class="meta">
+          <span>{t.by} {post.author}</span>
+          <span>{t.publishedOn} <time datetime={iso(data.publishedAt)}>{formatDate(data.publishedAt, lang)}</time></span>
+          {data.updatedAt && <span>{t.updatedOn} <time datetime={iso(data.updatedAt)}>{formatDate(data.updatedAt, lang)}</time></span>}
+          <span>{fill(t.readingTime, { n: post.minutes })}</span>
+        </p>
+      </header>
+      <figure class="post-cover">
+        <Picture src={data.cover} alt={data.coverAlt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1216, 1600]} sizes="(min-width: 80rem) 76rem, 92vw" loading="eager" fetchpriority="high" />
+        {credit.author && (
+          <figcaption>
+            {t.photo} : {credit.sourceUrl ? <a href={credit.sourceUrl}>{credit.author}</a> : credit.author}
+            {credit.license && <>, {credit.licenseUrl ? <a href={credit.licenseUrl}>{credit.license}</a> : credit.license}</>}, {t.photoEdited}.
+          </figcaption>
+        )}
+      </figure>
+      <div class="post-grid">
+        <aside class="post-side">
+          {data.keyPoints.length > 0 && <section class="box"><h2>{t.keyPoints}</h2><ul>{data.keyPoints.map((k) => <li>{k}</li>)}</ul></section>}
+          {toc.length > 3 && <nav class="toc" aria-labelledby="toc"><h2 id="toc">{t.toc}</h2><ol class="toc__list">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+        </aside>
+        <div class="post-main">
+          <div class="prose"><Content /></div>
+          {data.faq.length > 0 && <section class="post-faq" aria-labelledby="faq"><h2 id="faq">{t.faq}</h2><Faq items={data.faq} /></section>}
+          {data.sources.length > 0 && (
+            <section class="sources" aria-labelledby="sources">
+              <h2 id="sources">{t.sources}</h2>
+              <ol>{data.sources.map((s) => <li>{s.organization}, <a href={s.url}>{s.title}</a>{s.accessedAt && `, ${fill(t.accessed, { d: formatDate(s.accessedAt, lang) })}`}.</li>)}</ol>
+            </section>
+          )}
+          <div class="note">
+            {data.healthNote && <p>{t.healthNote}</p>}
+            <p><a href={correction}>{t.corrections}</a></p>
+          </div>
+          {(newer || older) && (
+            <nav class="siblings" aria-label={t.prevNext}>
+              {older && <a rel="prev" href={href(older.path)}><span>{t.previous}</span>{older.data.title}</a>}
+              {newer && <a rel="next" href={href(newer.path)}><span>{t.next}</span>{newer.data.title}</a>}
+            </nav>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="section panel related" aria-labelledby="related">
+      <div class="wrap"><h2 id="related" style="margin-bottom: 2rem">{t.related}</h2><div class="cards">{related.map((p) => <PostCard post={p} heading="h3" description={false} />)}</div></div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,8 @@
+{
+  "key": "substitutions",
+  "order": 2,
+  "fr": {
+    "name": "Substitutions",
+    "description": "Remplacer un ingrédient manquant ou à éviter, avec la bonne quantité et en connaissant l'effet sur la recette."
+  }
+}

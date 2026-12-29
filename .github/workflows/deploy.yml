@@ -1,0 +1,75 @@
+name: Vérifier et publier le site
+
+# Les contrôles tournent à chaque envoi. La publication n'a lieu que si la variable de dépôt
+# PUBLIER_SITE vaut « true » (Settings > Secrets and variables > Actions > Variables).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Fournit l'adresse réelle du site : dépôt GitHub Pages ou domaine personnalisé.
+      - id: pages
+        if: github.event_name != 'pull_request' && vars.PUBLIER_SITE == 'true'
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - name: Reprendre les images déjà optimisées (après npm ci, qui vide node_modules)
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro/assets
+          key: astro-images-${{ hashFiles('src/assets/**') }}
+          restore-keys: astro-images-
+      - run: npm run test:unit
+      - run: npm run check
+      - name: Construire le site
+        run: |
+          if [ -n "$PAGES_ORIGIN" ]; then
+            export SITE_URL="$PAGES_ORIGIN" BASE_PATH="$PAGES_BASE_PATH"
+          fi
+          npm run build
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - run: npm run verify
+      - if: github.event_name != 'pull_request' && vars.PUBLIER_SITE == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLIER_SITE == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

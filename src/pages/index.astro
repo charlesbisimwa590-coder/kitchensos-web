@@ -1,0 +1,20 @@
+---
+/** GitHub Pages ne permet pas de redirection serveur : cette page renvoie vers la langue par défaut. */
+import { SITE } from '../config/site';
+import { absolute, href } from '../lib/url';
+const target = href('/fr/');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.name}</title>
+    <meta name="description" content="Site officiel de KitchenSOS, l'application d'aide à la cuisine." />
+    <link rel="canonical" href={absolute('/fr/')} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+  </head>
+  <body>
+    <main><h1>{SITE.name}</h1><p><a href={target}>Continuer vers le site</a></p></main>
+  </body>
+</html>

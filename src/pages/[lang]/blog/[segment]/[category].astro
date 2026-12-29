@@ -1,0 +1,34 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import BlogList from '../../../../components/BlogList.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import { UI, type Lang } from '../../../../i18n/ui';
+import { CATEGORY_SEGMENT, blogPath, categoryPath, pagePath } from '../../../../i18n/routes';
+import { blogLangs, getActiveCategories, getPosts } from '../../../../lib/posts';
+import { breadcrumbs, graph } from '../../../../lib/schema';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of await blogLangs())
+    for (const c of await getActiveCategories(lang)) paths.push({ params: { lang, segment: CATEGORY_SEGMENT[lang], category: c.key } });
+  return paths;
+}
+const lang = Astro.params.lang as Lang;
+const key = Astro.params.category;
+const t = UI[lang];
+const categories = await getActiveCategories(lang);
+const category = categories.find((c) => c.key === key)!;
+const posts = (await getPosts(lang)).filter((p) => p.category.key === key);
+const path = categoryPath(lang, key);
+const home = pagePath('home', lang);
+const crumbs = [...(home ? [{ name: t.home, path: home }] : []), { name: t.blog, path: blogPath(lang) }, { name: category.name, path }];
+const translations: Partial<Record<Lang, string>> = {};
+for (const l of await blogLangs()) if ((await getActiveCategories(l)).some((c) => c.key === key)) translations[l] = categoryPath(l, key);
+---
+<Base lang={lang} path={path} title={`${category.name} : ${lang === 'fr' ? 'articles et guides' : 'articles and guides'} | KitchenSOS`} description={category.description} translations={translations} schema={graph(breadcrumbs(crumbs))}>
+  <div class="wrap">
+    <header class="page-head"><Breadcrumbs lang={lang} items={crumbs} /><h1>{category.name}</h1><p class="lead">{category.description}</p></header>
+    <BlogList lang={lang} posts={posts} categories={categories} current={key} />
+    <div style="padding-bottom: var(--section)"></div>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { PLAY_STORE_URL } from '../config/site';
+import { UI, type Lang } from '../i18n/ui';
+export interface Props { lang: Lang }
+const t = UI[Astro.props.lang];
+---
+{PLAY_STORE_URL
+  ? <a class="btn btn--store" href={PLAY_STORE_URL}><Icon name="phone" />{t.storeGet}</a>
+  : <p class="soon"><Icon name="phone" />{t.storeSoon}</p>}

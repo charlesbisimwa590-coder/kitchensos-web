@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogList from '../../../components/BlogList.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { POSTS_PER_PAGE } from '../../../config/site';
+import { UI, type Lang } from '../../../i18n/ui';
+import { blogPath, pagePath } from '../../../i18n/routes';
+import { blogLangs, getActiveCategories, getPosts } from '../../../lib/posts';
+import { breadcrumbs, graph } from '../../../lib/schema';
+
+export async function getStaticPaths() {
+  return (await blogLangs()).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const posts = await getPosts(lang);
+const home = pagePath('home', lang);
+const crumbs = [...(home ? [{ name: t.home, path: home }] : []), { name: t.blog, path: blogPath(lang) }];
+const translations = Object.fromEntries((await blogLangs()).map((l) => [l, blogPath(l)]));
+---
+<Base lang={lang} path={blogPath(lang)} title={`${t.blogTitle} : ${lang === 'fr' ? 'guides de cuisine sourcés' : 'sourced cooking guides'}`} description={t.blogDescription} translations={translations} schema={graph(breadcrumbs(crumbs))}>
+  <div class="wrap">
+    <header class="page-head"><Breadcrumbs lang={lang} items={crumbs} /><h1>{t.blogTitle}</h1><p class="lead">{t.blogIntro}</p></header>
+    <BlogList lang={lang} posts={posts.slice(0, POSTS_PER_PAGE)} categories={await getActiveCategories(lang)} search lead older={posts.length > POSTS_PER_PAGE ? `${blogPath(lang)}page/2/` : undefined} />
+    <div style="padding-bottom: var(--section)"></div>
+  </div>
+</Base>

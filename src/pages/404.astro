@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+<Base lang="fr" path="/404.html" title="Page introuvable | KitchenSOS" description="Cette page n'existe pas ou a été déplacée." noindex>
+  <div class="wrap section stack">
+    <h1>Page introuvable</h1>
+    <p class="lead">L'adresse est incorrecte ou la page a été déplacée. Le blog et sa recherche sont un bon point de départ.</p>
+    <p class="actions"><a class="btn" href={href('/fr/blog/')}>Aller au blog</a><a class="btn btn--line" href={href('/fr/')}>Retour à l'accueil</a></p>
+  </div>
+</Base>

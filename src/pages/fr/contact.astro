@@ -1,0 +1,21 @@
+---
+import Page from '../../layouts/Page.astro';
+import { SITE } from '../../config/site';
+import { href } from '../../lib/url';
+const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+---
+<Page lang="fr" path="/fr/contact/" crumb="Contact" heading="Écrire à KitchenSOS" title="Contact | KitchenSOS"
+  description="Une question sur l'application, une erreur dans un article ou une proposition ? Écrivez à KitchenSOS par e-mail."
+  lead="Le contact se fait par e-mail. Votre message part de votre propre messagerie : ce site n'enregistre rien.">
+  <p><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  <div class="prose" style="padding-block: 2rem var(--section)">
+    <h2>Pour une réponse plus utile</h2>
+    <ul>
+      <li><strong>Problème dans l'application :</strong> indiquez le modèle du téléphone, la version d'Android et ce que vous faisiez. <a href={mail("KitchenSOS : problème dans l'application")}>Signaler un problème</a></li>
+      <li><strong>Erreur dans un article ou une donnée :</strong> donnez le titre, le passage concerné et, si possible, une source. <a href={mail('KitchenSOS : correction')}>Proposer une correction</a></li>
+      <li><strong>Autre demande :</strong> presse, partenariat ou idée de sujet. <a href={mail('KitchenSOS : question')}>Poser une question</a></li>
+    </ul>
+    <p>N'envoyez pas d'informations médicales. En cas de réaction allergique ou de malaise après un repas, contactez les services d'urgence.</p>
+    <p>L'usage de votre adresse est expliqué dans la <a href={href('/fr/confidentialite/')}>politique de confidentialité</a>.</p>
+  </div>
+</Page>

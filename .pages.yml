@@ -1,0 +1,212 @@
+# Configuration de Pages CMS (https://pagescms.org/docs/). Guide : docs/pages_cms.md
+# Les champs doivent rester alignés avec src/content.config.ts.
+media:
+  - name: articles
+    label: Images des articles
+    input: src/assets/blog
+    # Chemin écrit dans les fichiers de src/content/blog/<langue>/ : Astro optimise ces images.
+    output: ../../../assets/blog
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+    maxsize: 5MB
+
+settings:
+  content:
+    # Conserve les champs du fichier qui ne figurent pas dans le formulaire.
+    merge: true
+  # Lien « ouvrir la page » dans Pages CMS. À modifier en cas de domaine personnalisé.
+  site:
+    url: https://charlesbisimwa590-coder.github.io/kitchensos-web
+  commit:
+    templates:
+      create: "Blog : création de {filename}"
+      update: "Blog : modification de {filename}"
+      delete: "Blog : suppression de {filename}"
+
+content:
+  - name: articles-fr
+    label: Articles (français)
+    type: collection
+    path: src/content/blog/fr
+    site:
+      path: /fr/blog/{basename}/
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    operations:
+      create: true
+      # Le nom du fichier est l'adresse de l'article : le renommer casserait les liens existants.
+      rename: false
+      delete: true
+    view:
+      fields: [title, category, publishedAt, draft]
+      primary: title
+      sort: [publishedAt, title]
+      search: [title, description]
+      default:
+        sort: publishedAt
+        order: desc
+    fields:
+      - name: draft
+        label: Brouillon
+        description: "Activé : l'article n'apparaît pas sur le site. Désactivez pour publier."
+        type: boolean
+        default: true
+      - name: title
+        label: Titre
+        type: string
+        required: true
+        options: { minlength: 5, maxlength: 110 }
+      - name: description
+        label: Description
+        description: "Affichée dans les listes et proposée aux moteurs de recherche. Entre 50 et 200 caractères."
+        type: text
+        required: true
+        options: { minlength: 50, maxlength: 200 }
+      - name: category
+        label: Catégorie
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: "{fields.key}"
+          label: "{fields.fr.name}"
+          search: fields.fr.name
+      - name: publishedAt
+        label: Date de publication
+        description: "Date affichée. Une date future ne programme pas la publication."
+        type: date
+        required: true
+      - name: updatedAt
+        label: Date de mise à jour
+        description: "À remplir seulement après une vraie modification du contenu."
+        type: date
+      - name: author
+        label: Auteur
+        description: "Laisser vide pour « Rédaction KitchenSOS »."
+        type: string
+      - name: cover
+        label: Image principale
+        description: "Format paysage, 1600 pixels de large conseillés."
+        type: image
+        required: true
+      - name: coverAlt
+        label: Description de l'image
+        description: "Ce que montre l'image, pour les personnes qui ne la voient pas."
+        type: string
+        required: true
+        options: { minlength: 5, maxlength: 160 }
+      - name: coverCredit
+        label: Crédit de l'image
+        type: object
+        fields:
+          - { name: author, label: Auteur, type: string }
+          - { name: license, label: Licence, type: string }
+          - { name: licenseUrl, label: Lien de la licence, type: string, pattern: "^https?://.+" }
+          - { name: sourceUrl, label: Page d'origine, type: string, pattern: "^https?://.+" }
+      - name: body
+        label: Contenu
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: articles
+      - name: keyPoints
+        label: À retenir
+        description: "Deux à quatre phrases courtes."
+        type: string
+        list: true
+      - name: faq
+        label: Questions fréquentes
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Réponse, type: text, required: true }
+      - name: sources
+        label: Sources
+        description: "Obligatoires pour la nutrition, la santé et la sécurité alimentaire."
+        type: object
+        list: true
+        fields:
+          - { name: organization, label: Organisme, type: string, required: true }
+          - { name: title, label: Titre, type: string, required: true }
+          - { name: url, label: Adresse, type: string, required: true, pattern: "^https?://.+" }
+          - { name: accessedAt, label: Date de consultation, type: date }
+      - name: healthNote
+        label: Afficher l'avertissement santé
+        description: "À activer pour la nutrition, les allergies et la sécurité alimentaire."
+        type: boolean
+        default: false
+      - name: related
+        label: Articles associés
+        description: "Facultatif. Sans choix, le site propose des articles de la même catégorie."
+        type: reference
+        options:
+          collection: articles-fr
+          value: "{basename}"
+          label: "{fields.title}"
+          search: fields.title
+          multiple: true
+          max: 3
+      - name: translationKey
+        label: Clé de traduction
+        description: "Même valeur dans l'article français et sa version anglaise. Laisser vide sans traduction."
+        type: string
+      - name: seo
+        label: Référencement (facultatif)
+        type: object
+        fields:
+          - name: title
+            label: Titre pour les moteurs
+            type: string
+            options: { maxlength: 65 }
+          - name: description
+            label: Description pour les moteurs
+            type: text
+            options: { maxlength: 160 }
+          - name: noindex
+            label: Masquer aux moteurs de recherche
+            type: boolean
+            default: false
+
+  - name: categories
+    label: Catégories
+    type: collection
+    path: src/content/categories
+    format: json
+    filename: "{fields.key}.json"
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      fields: [fr.name, order]
+      primary: fr.name
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: key
+        label: Identifiant dans l'adresse
+        description: "Minuscules, chiffres et tirets. Ne plus le modifier après création."
+        type: string
+        required: true
+        pattern: "^[a-z0-9-]+$"
+      - name: order
+        label: Ordre d'affichage
+        type: number
+      - name: fr
+        label: Français
+        type: object
+        fields:
+          - { name: name, label: Nom, type: string, required: true }
+          - { name: description, label: Description, type: text, required: true, options: { minlength: 20 } }
+      - name: en
+        label: Anglais (seulement avec des articles anglais)
+        type: object
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: description, label: Description, type: text }
+
+# Pour ouvrir la rédaction anglaise, voir docs/pages_cms.md, section « Ajouter l'anglais ».

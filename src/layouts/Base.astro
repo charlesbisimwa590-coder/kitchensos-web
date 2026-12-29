@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE, VERIFICATION } from '../config/site';
+import { DEFAULT_LANG, LANGS, LOCALES, UI, type Lang } from '../i18n/ui';
+import { blogPath } from '../i18n/routes';
+import { absolute, href } from '../lib/url';
+
+export interface Props {
+  lang: Lang;
+  /** Chemin sans base, avec barre finale, par exemple « /fr/contact/ ». */
+  path: string;
+  title: string;
+  description: string;
+  /** Versions réellement publiées de cette page, par langue. */
+  translations?: Partial<Record<Lang, string>>;
+  image?: { url: string; alt: string; width: number; height: number };
+  type?: 'website' | 'article';
+  published?: Date | undefined;
+  modified?: Date | undefined;
+  noindex?: boolean;
+  schema?: string;
+}
+const {
+  lang, path, title, description, translations = {}, type = 'website', published, modified, noindex = false, schema,
+  image = { url: absolute('/partage-kitchensos.png'), alt: 'KitchenSOS, application de cuisine : Your kitchen helper, anytime.', width: 1200, height: 630 },
+} = Astro.props;
+const t = UI[lang];
+const available = LANGS.filter((l) => translations[l]);
+const other = available.find((l) => l !== lang);
+const canonical = absolute(path);
+---
+<!doctype html>
+<html lang={LOCALES[lang].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <meta name="robots" content="max-image-preview:large" />}
+    {available.length > 1 && available.map((l) => <link rel="alternate" hreflang={l} href={absolute(translations[l]!)} />)}
+    {available.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(translations[DEFAULT_LANG] ?? path)} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={LOCALES[lang].og} />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.url} />
+    <meta name="twitter:image:alt" content={image.alt} />
+    <meta name="theme-color" content="#F5F1E8" />
+    <link rel="icon" type="image/png" href={href('/favicon.png')} />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="alternate" type="application/rss+xml" title={t.blogTitle} href={href(`${blogPath(lang)}rss.xml`)} />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    {VERIFICATION.google && <meta name="google-site-verification" content={VERIFICATION.google} />}
+    {VERIFICATION.bing && <meta name="msvalidate.01" content={VERIFICATION.bing} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {schema && <script is:inline type="application/ld+json" set:html={schema} />}
+  </head>
+  <body>
+    <a class="skip" href="#contenu">{t.skip}</a>
+    <Header lang={lang} path={path} alternate={other && { lang: other, path: translations[other]! }} />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

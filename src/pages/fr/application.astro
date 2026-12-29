@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import Phone from '../../components/Phone.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import ecranAccueil from '../../assets/app/ecran-accueil.png';
+import ecranAllergenes from '../../assets/app/ecran-allergenes.png';
+import ecranConvertir from '../../assets/app/ecran-convertir.png';
+import ecranEnregistres from '../../assets/app/ecran-enregistres.png';
+import ecranGuide from '../../assets/app/ecran-guide.png';
+import ecranSombre from '../../assets/app/ecran-parametres-sombre.png';
+import ecranSubstitutions from '../../assets/app/ecran-substitutions.png';
+import { APP_FACTS as F, PLAY_STORE_URL } from '../../config/site';
+import { breadcrumbs, graph, organization, softwareApplication } from '../../lib/schema';
+import { href } from '../../lib/url';
+
+const path = '/fr/application/';
+const description = `Conversions d'unités, substitutions, allergènes, guide de cuisson, favoris et mode hors ligne : les fonctions réelles de l'application KitchenSOS, captures à l'appui.`;
+const crumbs = [{ name: 'Accueil', path: '/fr/' }, { name: 'Application', path }];
+const faq = [
+  { question: 'KitchenSOS est-elle déjà disponible ?', answer: PLAY_STORE_URL ? 'Oui, sur Google Play. Utilisez le bouton de téléchargement de cette page.' : "Pas encore. La version Android est en préparation pour Google Play, et le lien sera ajouté sur ce site dès l'ouverture de la fiche. Une version iOS est envisagée ensuite, sans date annoncée." },
+  { question: 'Faut-il une connexion Internet ou un compte ?', answer: "Non. Les données et les photos sont incluses dans l'application, qui ne demande pas l'accès à Internet. Aucun compte n'est nécessaire." },
+  { question: "Pourquoi certains ingrédients ne se convertissent-ils pas de tasses en grammes ?", answer: `Une tasse de farine et une tasse de miel n'ont pas le même poids : il faut une valeur propre à chaque ingrédient. ${F.equivalences} ingrédients ont aujourd'hui cette équivalence. Pour les autres, l'application l'indique et n'applique pas de densité approximative.` },
+  { question: "Le filtre d'allergènes suffit-il en cas d'allergie ?", answer: "Non. Il retire les substituts qui contiennent l'allergène choisi, peuvent en contenir ou dont la composition est inconnue. Il ne couvre pas les contacts croisés et ne remplace ni l'étiquette du produit ni l'avis d'un médecin." },
+  { question: 'Dans quelles langues est-elle proposée ?', answer: "En français et en anglais. L'application suit la langue du téléphone, et vous pouvez en choisir une autre dans les paramètres." },
+];
+---
+<Base lang="fr" path={path} title="L'application KitchenSOS : fonctions et captures d'écran" description={description} translations={{ fr: path }}
+  schema={graph(organization(), softwareApplication(description, PLAY_STORE_URL), breadcrumbs(crumbs))}>
+  <div class="wrap">
+    <header class="page-head">
+      <Breadcrumbs lang="fr" items={crumbs} />
+      <h1>L'application, fonction par fonction</h1>
+      <p class="lead">KitchenSOS répond aux questions qui arrêtent une recette. Voici ce qu'elle fait dans sa version {F.version}, avec ses vrais écrans.</p>
+      <div class="actions"><StoreButton lang="fr" /></div>
+      <dl class="facts">
+        <div><dt>ingrédients au catalogue</dt><dd>{F.ingredients}</dd></div>
+        <div><dt>substitutions documentées</dt><dd>{F.documentedSubstitutions}</dd></div>
+        <div><dt>équivalences volume-poids</dt><dd>{F.equivalences}</dd></div>
+        <div><dt>fiches de cuisson</dt><dd>{F.guideSheets}</dd></div>
+      </dl>
+    </header>
+
+    <section class="feature" id="conversions">
+      <div class="feature__text">
+        <h2>Convertir les unités</h2>
+        <p>Saisissez une quantité, choisissez deux unités : le résultat s'affiche avec sa source.</p>
+        <ul>
+          <li>Masse : grammes, kilogrammes, onces, livres.</li>
+          <li>Volume : tasses, cuillères, onces liquides, millilitres, litres.</li>
+          <li>Température : degrés Celsius et Fahrenheit.</li>
+          <li>Volume vers poids pour {F.equivalences} ingrédients, avec la façon de mesurer (arasé, tassé, tamisé).</li>
+        </ul>
+        <p>Un résultat approximatif porte le signe ≈. <a href={href('/fr/blog/convertir-mesures-americaines/')}>Comprendre les mesures américaines</a></p>
+      </div>
+      <div class="feature__shot"><Phone eager src={ecranConvertir} alt="Conversion de 1 tasse de farine tout usage en grammes : environ 120 g, avec la méthode de mesure et la source." /></div>
+    </section>
+
+    <section class="feature" id="substitutions">
+      <div class="feature__text">
+        <h2>Remplacer un ingrédient</h2>
+        <p>Un œuf peut lier une pâte ou la faire lever. L'application permet donc de préciser son rôle et le type de recette pour affiner les propositions.</p>
+        <ul>
+          <li>Quantité à utiliser, recalculée pour la vôtre quand c'est possible.</li>
+          <li>Limites connues et ingrédients complémentaires.</li>
+          <li>Niveau de vérification et référence de chaque fiche.</li>
+        </ul>
+        <p>Si les sources ne donnent pas de proportion, la fiche reste une simple piste, sans chiffre.</p>
+      </div>
+      <div class="feature__shot"><Phone src={ecranSubstitutions} alt="Recherche d'un remplacement pour l'œuf : choix du rôle culinaire, du contexte de recette et de la quantité." /></div>
+    </section>
+
+    <section class="feature" id="allergenes">
+      <div class="feature__text">
+        <h2>Tenir compte des préférences et des allergènes</h2>
+        <p>Réglez votre profil une fois : les propositions s'y adaptent.</p>
+        <ul>
+          <li>{F.dietaryPreferences} préférences : végan, végétarien, d'origine végétale, sans produits laitiers, sans gluten, sans œuf, pauvre en sucre.</li>
+          <li>{F.allergens} allergènes à exclure, regroupés selon les listes de l'Union européenne et des États-Unis.</li>
+          <li>Un substitut dont la composition est inconnue est écarté par précaution.</li>
+        </ul>
+        <p><strong>KitchenSOS est un outil d'information, pas un dispositif médical.</strong> Il ne garantit jamais l'absence d'un allergène. Vérifiez toujours l'étiquette.</p>
+      </div>
+      <div class="feature__shot"><Phone src={ecranAllergenes} alt="Exclusion d'allergènes : lait et arachides sont sélectionnés, d'autres allergènes sont proposés." /></div>
+    </section>
+
+    <section class="feature" id="guide">
+      <div class="feature__text">
+        <h2>Consulter le guide de cuisson</h2>
+        <p>{F.guideSheets} fiches classées en quatre thèmes : conversions et mesures, températures, préparation et techniques, conservation et sécurité.</p>
+        <ul>
+          <li>Recherche en français ou en anglais.</li>
+          <li>Tableaux de la FDA, de Santé Canada et de la Food Standards Agency présentés séparément, sans être mélangés.</li>
+          <li>Date de consultation indiquée pour chaque source.</li>
+        </ul>
+      </div>
+      <div class="feature__shot"><Phone src={ecranGuide} alt="Guide de cuisson : barre de recherche, quatre catégories et liste des fiches sur les mesures." /></div>
+    </section>
+
+    <section class="feature" id="favoris">
+      <div class="feature__text">
+        <h2>Garder favoris et historique</h2>
+        <p>Enregistrez une conversion ou une substitution d'une touche sur le signet. L'historique conserve vos {F.historyEntries} dernières opérations, que vous pouvez refaire ou effacer.</p>
+        <p>Ces données restent uniquement sur votre appareil.</p>
+      </div>
+      <div class="feature__shot"><Phone src={ecranEnregistres} alt="Écran Enregistrés : deux substitutions et une conversion favorites." /></div>
+    </section>
+
+    <section class="feature" id="hors-ligne">
+      <div class="feature__text">
+        <h2>Cuisiner hors ligne</h2>
+        <p>Ingrédients, substitutions, fiches et photos sont inclus dans l'application. La capture ci-contre a été prise en mode avion.</p>
+      </div>
+      <div class="feature__shot"><Phone src={ecranAccueil} alt="Accueil de KitchenSOS en mode avion, avec les accès Convertir, Substitutions, Guide de cuisson et Enregistrés." /></div>
+    </section>
+
+    <section class="feature" id="reglages">
+      <div class="feature__text">
+        <h2>Régler l'application à votre façon</h2>
+        <p>Choisissez la langue, le système d'unités (métrique ou américain) et l'apparence claire ou sombre. Par défaut, l'application suit les réglages du téléphone.</p>
+      </div>
+      <div class="feature__shot"><Phone src={ecranSombre} alt="Paramètres en thème sombre : profil alimentaire, langue et système d'unités." /></div>
+    </section>
+
+    <section class="section narrow" aria-labelledby="questions">
+      <h2 id="questions" style="margin-bottom: 1.5rem">Questions fréquentes</h2>
+      <Faq items={faq} />
+    </section>
+  </div>
+  <section class="section download" id="telecharger" aria-labelledby="dl">
+    <div class="wrap stack">
+      <h2 id="dl">Télécharger KitchenSOS</h2>
+      <p class="lead">{PLAY_STORE_URL ? "L'application est disponible sur Google Play." : 'La fiche Google Play est en préparation. Le bouton de téléchargement remplacera ce message dès son ouverture.'}</p>
+      <StoreButton lang="fr" />
+    </div>
+  </section>
+</Base>

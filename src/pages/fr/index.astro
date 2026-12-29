@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Phone from '../../components/Phone.astro';
+import PostCard from '../../components/PostCard.astro';
+import StoreButton from '../../components/StoreButton.astro';
+import ecranConvertir from '../../assets/app/ecran-convertir.png';
+import ecranSubstitutions from '../../assets/app/ecran-substitutions.png';
+import icone from '../../assets/brand/kitchensos-icone.png';
+import credits from '../../lib/ingredient-credits.json';
+import { APP_FACTS, PLAY_STORE_URL, SITE } from '../../config/site';
+import { getPosts } from '../../lib/posts';
+import { graph, organization, softwareApplication, website } from '../../lib/schema';
+import { href } from '../../lib/url';
+
+const description =
+  "KitchenSOS convertit les mesures de cuisine, propose des substitutions d'ingrédients sourcées et réunit un guide de cuisson. L'application fonctionne sans connexion.";
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/ingredients/*.webp', { eager: true });
+const latest = (await getPosts('fr')).slice(0, 3);
+const post = (slug: string) => href(`/fr/blog/${slug}/`);
+---
+<Base lang="fr" path="/fr/" title="KitchenSOS : conversions, substitutions et guide de cuisson" description={description} translations={{ fr: '/fr/' }}
+  schema={graph(organization(), website(), softwareApplication(description, PLAY_STORE_URL))}>
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <h1>KitchenSOS, la réponse quand la recette coince.</h1>
+        <p class="lead">
+          Une mesure en « cups », un ingrédient qui manque, une température à vérifier : l'application convertit, propose
+          un remplacement et cite ses sources. Même sans connexion.
+        </p>
+        <p class="slogan" lang="en">{SITE.slogan}</p>
+        <div class="actions"><StoreButton lang="fr" /><a class="btn btn--line" href={href('/fr/application/')}>Découvrir l'application</a></div>
+      </div>
+      <div class="hero__phones">
+        <Phone eager src={ecranConvertir} sizes="(min-width: 60rem) 270px, 45vw" alt="Écran Convertir de KitchenSOS : 1 tasse de farine tout usage équivaut à environ 120 grammes." />
+        <Phone eager src={ecranSubstitutions} sizes="(min-width: 60rem) 270px, 45vw" alt="Écran Substitutions de KitchenSOS : remplacer un œuf selon son rôle et le type de recette." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-forest" aria-labelledby="urgences">
+    <div class="wrap">
+      <h2 id="urgences">Trois blocages, trois réponses</h2>
+      <ul class="sos">
+        <li>
+          <p class="sos__q">La recette demande 1 cup de farine, et je n'ai qu'une balance.</p>
+          <p class="sos__a">Environ 120 g</p>
+          <p class="sos__n">Farine tout usage, mesure arasée. <a href={post('convertir-mesures-americaines')}>Convertir les mesures américaines</a></p>
+        </li>
+        <li>
+          <p class="sos__q">Il me manque un œuf pour le gâteau.</p>
+          <p class="sos__a">¼ tasse de compote sans sucre et ½ c. à café de levure chimique</p>
+          <p class="sos__n">Pour un œuf, en pâtisserie. <a href={post('remplacer-un-oeuf-en-patisserie')}>Remplacer un œuf selon la recette</a></p>
+        </li>
+        <li>
+          <p class="sos__q">Le four affiche des °C, la recette dit 350 °F.</p>
+          <p class="sos__a">176,7 °C exactement</p>
+          <p class="sos__n">À ne pas confondre avec la température au cœur de l'aliment. <a href={post('temperature-a-coeur-thermometre')}>Lire une température de cuisson</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fonctions">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 id="fonctions">Ce que fait l'application</h2>
+        <p class="lead">Six outils de cuisine dans une seule application, en français et en anglais.</p>
+        <a class="more" href={href('/fr/application/')}>Voir chaque fonction en détail</a>
+      </div>
+      <ul class="functions">
+        <li><Icon name="convert" /><div><h3>Convertir les mesures</h3><p>Masses, volumes et températures. Le passage du volume au poids utilise une valeur propre à chaque ingrédient.</p></div></li>
+        <li><Icon name="swap" /><div><h3>Remplacer un ingrédient</h3><p>Les propositions tiennent compte du rôle de l'ingrédient et du type de recette, avec la quantité et la source.</p></div></li>
+        <li><Icon name="shield" /><div><h3>Filtrer selon vos besoins</h3><p>{APP_FACTS.dietaryPreferences} préférences alimentaires et {APP_FACTS.allergens} allergènes à exclure des propositions.</p></div></li>
+        <li><Icon name="book" /><div><h3>Consulter le guide de cuisson</h3><p>{APP_FACTS.guideSheets} fiches sur les mesures, les températures, les techniques et la conservation.</p></div></li>
+        <li><Icon name="bookmark" /><div><h3>Retrouver ses réponses</h3><p>Vos favoris et vos {APP_FACTS.historyEntries} dernières opérations restent à portée de main.</p></div></li>
+        <li><Icon name="offline" /><div><h3>Cuisiner hors ligne</h3><p>Toutes les données sont dans l'application. Aucun compte à créer.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="ingredients">
+    <div class="head-row">
+      <h2 id="ingredients">{APP_FACTS.ingredients} ingrédients, en vraies photos</h2>
+      <a class="more" href={href('/fr/credits-photos/')}>Voir les auteurs des photos</a>
+    </div>
+    <div class="mosaic">
+      {credits.map((c) => <Image src={photos[`../../assets/ingredients/${c.file}.webp`]!.default} alt={c.name.fr} widths={[180, 300]} sizes="(min-width: 60rem) 165px, 28vw" />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fonctionnement">
+    <div class="wrap">
+      <h2 id="fonctionnement">Comment ça marche</h2>
+      <ol class="steps">
+        <li><h3>Choisissez votre question</h3><p>Depuis l'accueil : Convertir, Substitutions, Guide de cuisson ou Enregistrés.</p></li>
+        <li><h3>Précisez la recette</h3><p>Indiquez l'ingrédient, la quantité et, pour un remplacement, le rôle ou le type de préparation.</p></li>
+        <li><h3>Appliquez la réponse</h3><p>Lisez la quantité, les limites et la source, puis enregistrez-la pour la prochaine fois.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section panel" aria-labelledby="confiance">
+    <div class="wrap">
+      <h2 id="confiance">Pourquoi lui faire confiance</h2>
+      <ul class="promises">
+        <li><h3>Aucune quantité inventée</h3><p>Quand aucune source ne donne de proportion, l'application le dit et n'en propose pas.</p></li>
+        <li><h3>{APP_FACTS.documentedSubstitutions} substitutions documentées</h3><p>Chacune renvoie à sa référence, par exemple un service de vulgarisation universitaire américain ou l'association FARE.</p></li>
+        <li><h3>Vos choix restent sur le téléphone</h3><p>Préférences, allergènes, favoris et historique sont enregistrés sur l'appareil, sans compte.</p></li>
+        <li><h3>Les limites sont affichées</h3><p>Le filtre d'allergènes aide à trier. Il ne garantit jamais qu'un aliment est sans allergène : l'étiquette reste la référence.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="section" aria-labelledby="blog">
+      <div class="wrap">
+        <div class="head-row"><h2 id="blog">Derniers articles</h2><a class="more" href={href('/fr/blog/')}>Tous les articles</a></div>
+        <div class="cards cards--home">
+          {latest.map((p, i) => <PostCard post={p} heading="h3" description={i === 0} sizes={i === 0 ? '(min-width: 64rem) 42rem, 92vw' : undefined} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section download" id="telecharger" aria-labelledby="telecharger-titre">
+    <div class="wrap download__in">
+      <Image class="download__icon" src={icone} alt="Icône de l'application KitchenSOS : une toque au-dessus d'une marmite" widths={[180, 360]} sizes="176px" />
+      <div class="stack">
+        <h2 id="telecharger-titre">{PLAY_STORE_URL ? 'Installez KitchenSOS sur Android' : "KitchenSOS arrive d'abord sur Android"}</h2>
+        <p class="lead">
+          {PLAY_STORE_URL
+            ? "L'application est disponible sur Google Play."
+            : "La première version est prête et sa publication est en préparation. Le lien de téléchargement apparaîtra ici dès l'ouverture de la fiche."}
+        </p>
+        <StoreButton lang="fr" />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/kitchensos-icone.png';
+import { SITE } from '../config/site';
+import { DEFAULT_LANG, UI, type Lang } from '../i18n/ui';
+import { blogPath, pagePath, type PageKey } from '../i18n/routes';
+import { href } from '../lib/url';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+/** Les pages non traduites restent accessibles dans la langue par défaut, signalée par hreflang. */
+const link = (key: PageKey, label: string) => {
+  const own = pagePath(key, lang);
+  return { label, path: own ?? pagePath(key, DEFAULT_LANG)!, lang: own ? undefined : DEFAULT_LANG };
+};
+const links = [
+  link('home', t.home), link('app', t.app), { label: t.blog, path: blogPath(lang), lang: undefined }, link('about', t.about),
+  link('contact', t.contact), link('privacy', t.privacy), link('legal', t.legal), link('credits', t.credits),
+  { label: t.rss, path: `${blogPath(lang)}rss.xml`, lang: undefined },
+];
+---
+<footer class="footer on-forest">
+  <div class="wrap footer__in">
+    <div class="footer__top">
+      <div>
+        <p class="brand"><Image src={logo} alt="" width={40} height={40} densities={[1, 2]} />{SITE.name}</p>
+        <p lang="en">{SITE.slogan}</p>
+      </div>
+      <nav aria-label={t.footerNav}>
+        <ul class="footer__links">
+          {links.map((l) => <li><a href={href(l.path)} hreflang={l.lang}>{l.label}{l.lang && ` (${l.lang.toUpperCase()})`}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__end">
+      <p>{t.footerNote}</p>
+      <p>© {new Date().getFullYear()} {SITE.name}. {SITE.publisher}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </div>
+</footer>
